@@ -12,8 +12,6 @@
 |**k8sVersion** | **String** | Версия Kubernetes |  |
 |**availabilityZone** | [**AvailabilityZoneEnum**](#AvailabilityZoneEnum) | Зона доступности |  [optional] |
 |**networkDriver** | [**NetworkDriverEnum**](#NetworkDriverEnum) | Тип используемого сетевого драйвера в кластере |  |
-|**isIngress** | **Boolean** | Логическое значение, которое показывает, использовать ли Ingress в кластере |  [optional] |
-|**isK8sDashboard** | **Boolean** | Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере |  [optional] |
 |**presetId** | **Integer** | ID тарифа мастер-ноды. Нельзя передавать вместе с &#x60;configuration&#x60; |  [optional] |
 |**_configuration** | [**ClusterInConfiguration**](ClusterInConfiguration.md) |  |  [optional] |
 |**masterNodesCount** | **Integer** | Количество мастер нод |  [optional] |

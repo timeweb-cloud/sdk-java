@@ -766,7 +766,9 @@ public class DatabasesApi {
         <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call createDatabaseS3BackupCall(Integer dbId, CreateS3Backup createS3Backup, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
@@ -813,6 +815,7 @@ public class DatabasesApi {
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
+    @Deprecated
     @SuppressWarnings("rawtypes")
     private okhttp3.Call createDatabaseS3BackupValidateBeforeCall(Integer dbId, CreateS3Backup createS3Backup, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'dbId' is set
@@ -826,7 +829,7 @@ public class DatabasesApi {
 
     /**
      * Создание S3-бэкапа базы данных
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;, и восстановиться из нее нельзя. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
      * @param dbId ID базы данных (required)
      * @param createS3Backup  (optional)
      * @return CreateDatabaseS3Backup201Response
@@ -843,7 +846,9 @@ public class DatabasesApi {
         <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public CreateDatabaseS3Backup201Response createDatabaseS3Backup(Integer dbId, CreateS3Backup createS3Backup) throws ApiException {
         ApiResponse<CreateDatabaseS3Backup201Response> localVarResp = createDatabaseS3BackupWithHttpInfo(dbId, createS3Backup);
         return localVarResp.getData();
@@ -851,7 +856,7 @@ public class DatabasesApi {
 
     /**
      * Создание S3-бэкапа базы данных
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;, и восстановиться из нее нельзя. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
      * @param dbId ID базы данных (required)
      * @param createS3Backup  (optional)
      * @return ApiResponse&lt;CreateDatabaseS3Backup201Response&gt;
@@ -868,7 +873,9 @@ public class DatabasesApi {
         <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public ApiResponse<CreateDatabaseS3Backup201Response> createDatabaseS3BackupWithHttpInfo(Integer dbId, CreateS3Backup createS3Backup) throws ApiException {
         okhttp3.Call localVarCall = createDatabaseS3BackupValidateBeforeCall(dbId, createS3Backup, null);
         Type localVarReturnType = new TypeToken<CreateDatabaseS3Backup201Response>(){}.getType();
@@ -877,7 +884,7 @@ public class DatabasesApi {
 
     /**
      * Создание S3-бэкапа базы данных (asynchronously)
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;, и восстановиться из нее нельзя. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
      * @param dbId ID базы данных (required)
      * @param createS3Backup  (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -895,7 +902,9 @@ public class DatabasesApi {
         <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
         <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
      </table>
+     * @deprecated
      */
+    @Deprecated
     public okhttp3.Call createDatabaseS3BackupAsync(Integer dbId, CreateS3Backup createS3Backup, final ApiCallback<CreateDatabaseS3Backup201Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createDatabaseS3BackupValidateBeforeCall(dbId, createS3Backup, _callback);
@@ -5017,163 +5026,6 @@ public class DatabasesApi {
     public okhttp3.Call restoreDatabaseFromBackupAsync(Integer dbId, Integer backupId, final ApiCallback<Void> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = restoreDatabaseFromBackupValidateBeforeCall(dbId, backupId, _callback);
-        localVarApiClient.executeAsync(localVarCall, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for restoreDatabaseFromS3Backup
-     * @param dbId ID базы данных (required)
-     * @param backupId ID резервной копии в формате UUID (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> Восстановление успешно запущено. Тело ответа пустое. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call restoreDatabaseFromS3BackupCall(Integer dbId, UUID backupId, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = null;
-
-        // create path and map variables
-        String localVarPath = "/api/v2/databases/{db_id}/backups/{backup_id}/restore"
-            .replace("{" + "db_id" + "}", localVarApiClient.escapeString(dbId.toString()))
-            .replace("{" + "backup_id" + "}", localVarApiClient.escapeString(backupId.toString()));
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "Bearer" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call restoreDatabaseFromS3BackupValidateBeforeCall(Integer dbId, UUID backupId, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'dbId' is set
-        if (dbId == null) {
-            throw new ApiException("Missing the required parameter 'dbId' when calling restoreDatabaseFromS3Backup(Async)");
-        }
-
-        // verify the required parameter 'backupId' is set
-        if (backupId == null) {
-            throw new ApiException("Missing the required parameter 'backupId' when calling restoreDatabaseFromS3Backup(Async)");
-        }
-
-        return restoreDatabaseFromS3BackupCall(dbId, backupId, _callback);
-
-    }
-
-    /**
-     * Восстановление базы данных из S3-бэкапа
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups/{backup_id}/restore&#x60;.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом &#x60;success&#x60;.   Сразу после запуска кластер переходит в статус &#x60;backup_recovery&#x60;. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     * @param dbId ID базы данных (required)
-     * @param backupId ID резервной копии в формате UUID (required)
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> Восстановление успешно запущено. Тело ответа пустое. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
-     </table>
-     */
-    public void restoreDatabaseFromS3Backup(Integer dbId, UUID backupId) throws ApiException {
-        restoreDatabaseFromS3BackupWithHttpInfo(dbId, backupId);
-    }
-
-    /**
-     * Восстановление базы данных из S3-бэкапа
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups/{backup_id}/restore&#x60;.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом &#x60;success&#x60;.   Сразу после запуска кластер переходит в статус &#x60;backup_recovery&#x60;. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     * @param dbId ID базы данных (required)
-     * @param backupId ID резервной копии в формате UUID (required)
-     * @return ApiResponse&lt;Void&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> Восстановление успешно запущено. Тело ответа пустое. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
-     </table>
-     */
-    public ApiResponse<Void> restoreDatabaseFromS3BackupWithHttpInfo(Integer dbId, UUID backupId) throws ApiException {
-        okhttp3.Call localVarCall = restoreDatabaseFromS3BackupValidateBeforeCall(dbId, backupId, null);
-        return localVarApiClient.execute(localVarCall);
-    }
-
-    /**
-     * Восстановление базы данных из S3-бэкапа (asynchronously)
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups/{backup_id}/restore&#x60;.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом &#x60;success&#x60;.   Сразу после запуска кластер переходит в статус &#x60;backup_recovery&#x60;. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     * @param dbId ID базы данных (required)
-     * @param backupId ID резервной копии в формате UUID (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 204 </td><td> Восстановление успешно запущено. Тело ответа пустое. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
-        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
-        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
-        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
-        <tr><td> 409 </td><td> Конфликт </td><td>  -  </td></tr>
-        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
-        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call restoreDatabaseFromS3BackupAsync(Integer dbId, UUID backupId, final ApiCallback<Void> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = restoreDatabaseFromS3BackupValidateBeforeCall(dbId, backupId, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
         return localVarCall;
     }

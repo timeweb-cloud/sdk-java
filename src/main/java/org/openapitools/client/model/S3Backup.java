@@ -54,7 +54,7 @@ import org.openapitools.client.JSON;
 /**
  * Резервная копия базы данных, выгруженная в объектное хранилище S3.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T14:55:45.877211Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-02T13:26:08.464499Z[Etc/UTC]")
 public class S3Backup {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -65,7 +65,7 @@ public class S3Backup {
   private String name;
 
   /**
-   * Статус резервной копии: &#x60;running&#x60; — копия создаётся, &#x60;success&#x60; — копия создана, &#x60;failed&#x60; — создать копию не удалось. Восстановить кластер можно только из копии со статусом &#x60;success&#x60;.
+   * Статус резервной копии: &#x60;running&#x60; — копия создаётся, &#x60;success&#x60; — копия создана, &#x60;failed&#x60; — создать копию не удалось.
    */
   @JsonAdapter(StatusEnum.Adapter.class)
   public enum StatusEnum {
@@ -236,7 +236,7 @@ public class S3Backup {
   }
 
    /**
-   * Статус резервной копии: &#x60;running&#x60; — копия создаётся, &#x60;success&#x60; — копия создана, &#x60;failed&#x60; — создать копию не удалось. Восстановить кластер можно только из копии со статусом &#x60;success&#x60;.
+   * Статус резервной копии: &#x60;running&#x60; — копия создаётся, &#x60;success&#x60; — копия создана, &#x60;failed&#x60; — создать копию не удалось.
    * @return status
   **/
   @javax.annotation.Nonnull

@@ -57,7 +57,7 @@ import org.openapitools.client.JSON;
 /**
  * ClusterIn
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T14:55:45.877211Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-02T13:26:08.464499Z[Etc/UTC]")
 public class ClusterIn {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -180,16 +180,6 @@ public class ClusterIn {
   public static final String SERIALIZED_NAME_NETWORK_DRIVER = "network_driver";
   @SerializedName(SERIALIZED_NAME_NETWORK_DRIVER)
   private NetworkDriverEnum networkDriver;
-
-  public static final String SERIALIZED_NAME_IS_INGRESS = "is_ingress";
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_IS_INGRESS)
-  private Boolean isIngress;
-
-  public static final String SERIALIZED_NAME_IS_K8S_DASHBOARD = "is_k8s_dashboard";
-  @Deprecated
-  @SerializedName(SERIALIZED_NAME_IS_K8S_DASHBOARD)
-  private Boolean isK8sDashboard;
 
   public static final String SERIALIZED_NAME_PRESET_ID = "preset_id";
   @SerializedName(SERIALIZED_NAME_PRESET_ID)
@@ -332,56 +322,6 @@ public class ClusterIn {
 
   public void setNetworkDriver(NetworkDriverEnum networkDriver) {
     this.networkDriver = networkDriver;
-  }
-
-
-  @Deprecated
-  public ClusterIn isIngress(Boolean isIngress) {
-    
-    this.isIngress = isIngress;
-    return this;
-  }
-
-   /**
-   * Логическое значение, которое показывает, использовать ли Ingress в кластере
-   * @return isIngress
-   * @deprecated
-  **/
-  @Deprecated
-  @javax.annotation.Nullable
-  public Boolean getIsIngress() {
-    return isIngress;
-  }
-
-
-  @Deprecated
-  public void setIsIngress(Boolean isIngress) {
-    this.isIngress = isIngress;
-  }
-
-
-  @Deprecated
-  public ClusterIn isK8sDashboard(Boolean isK8sDashboard) {
-    
-    this.isK8sDashboard = isK8sDashboard;
-    return this;
-  }
-
-   /**
-   * Логическое значение, которое показывает, использовать ли Kubernetes Dashboard в кластере
-   * @return isK8sDashboard
-   * @deprecated
-  **/
-  @Deprecated
-  @javax.annotation.Nullable
-  public Boolean getIsK8sDashboard() {
-    return isK8sDashboard;
-  }
-
-
-  @Deprecated
-  public void setIsK8sDashboard(Boolean isK8sDashboard) {
-    this.isK8sDashboard = isK8sDashboard;
   }
 
 
@@ -597,8 +537,6 @@ public class ClusterIn {
         Objects.equals(this.k8sVersion, clusterIn.k8sVersion) &&
         Objects.equals(this.availabilityZone, clusterIn.availabilityZone) &&
         Objects.equals(this.networkDriver, clusterIn.networkDriver) &&
-        Objects.equals(this.isIngress, clusterIn.isIngress) &&
-        Objects.equals(this.isK8sDashboard, clusterIn.isK8sDashboard) &&
         Objects.equals(this.presetId, clusterIn.presetId) &&
         Objects.equals(this._configuration, clusterIn._configuration) &&
         Objects.equals(this.masterNodesCount, clusterIn.masterNodesCount) &&
@@ -612,7 +550,7 @@ public class ClusterIn {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, k8sVersion, availabilityZone, networkDriver, isIngress, isK8sDashboard, presetId, _configuration, masterNodesCount, workerGroups, networkId, projectId, maintenanceSlot, oidcProvider, clusterNetworkCidr);
+    return Objects.hash(name, description, k8sVersion, availabilityZone, networkDriver, presetId, _configuration, masterNodesCount, workerGroups, networkId, projectId, maintenanceSlot, oidcProvider, clusterNetworkCidr);
   }
 
   @Override
@@ -624,8 +562,6 @@ public class ClusterIn {
     sb.append("    k8sVersion: ").append(toIndentedString(k8sVersion)).append("\n");
     sb.append("    availabilityZone: ").append(toIndentedString(availabilityZone)).append("\n");
     sb.append("    networkDriver: ").append(toIndentedString(networkDriver)).append("\n");
-    sb.append("    isIngress: ").append(toIndentedString(isIngress)).append("\n");
-    sb.append("    isK8sDashboard: ").append(toIndentedString(isK8sDashboard)).append("\n");
     sb.append("    presetId: ").append(toIndentedString(presetId)).append("\n");
     sb.append("    _configuration: ").append(toIndentedString(_configuration)).append("\n");
     sb.append("    masterNodesCount: ").append(toIndentedString(masterNodesCount)).append("\n");
@@ -662,8 +598,6 @@ public class ClusterIn {
     openapiFields.add("k8s_version");
     openapiFields.add("availability_zone");
     openapiFields.add("network_driver");
-    openapiFields.add("is_ingress");
-    openapiFields.add("is_k8s_dashboard");
     openapiFields.add("preset_id");
     openapiFields.add("configuration");
     openapiFields.add("master_nodes_count");

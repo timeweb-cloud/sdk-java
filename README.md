@@ -2,7 +2,7 @@
 
 Timeweb Cloud API
 - API version: 1.0.0
-  - Build date: 2026-11-18T14:55:45.877211Z[Etc/UTC]
+  - Build date: 2026-12-02T13:26:08.464499Z[Etc/UTC]
 
 # Введение
 API Timeweb Cloud позволяет вам управлять ресурсами в облаке программным способом с использованием обычных HTTP-запросов.
@@ -492,7 +492,6 @@ Class | Method | HTTP request | Description
 *DatabasesApi* | [**getDatabasesPresets**](docs/DatabasesApi.md#getDatabasesPresets) | **GET** /api/v2/presets/dbs | Получение списка тарифов для баз данных
 *DatabasesApi* | [**performDatabaseClusterAction**](docs/DatabasesApi.md#performDatabaseClusterAction) | **POST** /api/v1/databases/{db_cluster_id}/action | Выполнение действия над кластером базы данных
 *DatabasesApi* | [**restoreDatabaseFromBackup**](docs/DatabasesApi.md#restoreDatabaseFromBackup) | **PUT** /api/v1/dbs/{db_id}/backups/{backup_id} | Восстановление базы данных из бэкапа
-*DatabasesApi* | [**restoreDatabaseFromS3Backup**](docs/DatabasesApi.md#restoreDatabaseFromS3Backup) | **POST** /api/v2/databases/{db_id}/backups/{backup_id}/restore | Восстановление базы данных из S3-бэкапа
 *DatabasesApi* | [**updateDatabaseAutoBackupsSettings**](docs/DatabasesApi.md#updateDatabaseAutoBackupsSettings) | **PATCH** /api/v1/dbs/{db_id}/auto-backups | Изменение настроек автобэкапов базы данных
 *DatabasesApi* | [**updateDatabaseBackup**](docs/DatabasesApi.md#updateDatabaseBackup) | **PATCH** /api/v1/dbs/{db_id}/backups/{backup_id} | Изменение комментария к бэкапу базы данных
 *DatabasesApi* | [**updateDatabaseCluster**](docs/DatabasesApi.md#updateDatabaseCluster) | **PATCH** /api/v1/databases/{db_cluster_id} | Изменение кластера базы данных
@@ -599,7 +598,6 @@ Class | Method | HTTP request | Description
 *KubernetesApi* | [**getClusterNodeGroups**](docs/KubernetesApi.md#getClusterNodeGroups) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups | Получение групп нод кластера
 *KubernetesApi* | [**getClusterNodes**](docs/KubernetesApi.md#getClusterNodes) | **GET** /api/v1/k8s/clusters/{cluster_id}/nodes | Получение списка нод
 *KubernetesApi* | [**getClusterNodesFromGroup**](docs/KubernetesApi.md#getClusterNodesFromGroup) | **GET** /api/v1/k8s/clusters/{cluster_id}/groups/{group_id}/nodes | Получение списка нод, принадлежащих группе
-*KubernetesApi* | [**getClusterResources**](docs/KubernetesApi.md#getClusterResources) | **GET** /api/v1/k8s/clusters/{cluster_id}/resources | Получение ресурсов кластера
 *KubernetesApi* | [**getClusters**](docs/KubernetesApi.md#getClusters) | **GET** /api/v1/k8s/clusters | Получение списка кластеров
 *KubernetesApi* | [**getK8SNetworkDrivers**](docs/KubernetesApi.md#getK8SNetworkDrivers) | **GET** /api/v1/k8s/network-drivers | Получение списка сетевых драйверов k8s
 *KubernetesApi* | [**getK8SVersions**](docs/KubernetesApi.md#getK8SVersions) | **GET** /api/v1/k8s/k8s-versions | Получение списка версий k8s
@@ -1495,12 +1493,10 @@ Class | Method | HTTP request | Description
  - [Resource](docs/Resource.md)
  - [ResourceTransfer](docs/ResourceTransfer.md)
  - [ResourceType](docs/ResourceType.md)
- - [Resources](docs/Resources.md)
  - [ResourcesListResult](docs/ResourcesListResult.md)
  - [ResourcesReadParams](docs/ResourcesReadParams.md)
  - [ResourcesReadResult](docs/ResourcesReadResult.md)
  - [ResourcesReadResultContentsInner](docs/ResourcesReadResultContentsInner.md)
- - [ResourcesResponse](docs/ResourcesResponse.md)
  - [RestorePoint](docs/RestorePoint.md)
  - [RetrievalMode](docs/RetrievalMode.md)
  - [RetrievalModeRef](docs/RetrievalModeRef.md)

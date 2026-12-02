@@ -743,12 +743,10 @@ docs/ResetAiSolutionChat200Response.md
 docs/Resource.md
 docs/ResourceTransfer.md
 docs/ResourceType.md
-docs/Resources.md
 docs/ResourcesListResult.md
 docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
 docs/ResourcesReadResultContentsInner.md
-docs/ResourcesResponse.md
 docs/RestorePoint.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
@@ -1715,12 +1713,10 @@ src/main/java/org/openapitools/client/model/ResetAiSolutionChat200Response.java
 src/main/java/org/openapitools/client/model/Resource.java
 src/main/java/org/openapitools/client/model/ResourceTransfer.java
 src/main/java/org/openapitools/client/model/ResourceType.java
-src/main/java/org/openapitools/client/model/Resources.java
 src/main/java/org/openapitools/client/model/ResourcesListResult.java
 src/main/java/org/openapitools/client/model/ResourcesReadParams.java
 src/main/java/org/openapitools/client/model/ResourcesReadResult.java
 src/main/java/org/openapitools/client/model/ResourcesReadResultContentsInner.java
-src/main/java/org/openapitools/client/model/ResourcesResponse.java
 src/main/java/org/openapitools/client/model/RestorePoint.java
 src/main/java/org/openapitools/client/model/RetrievalMode.java
 src/main/java/org/openapitools/client/model/RetrievalModeRef.java
@@ -2659,8 +2655,6 @@ src/test/java/org/openapitools/client/model/ResourcesListResultTest.java
 src/test/java/org/openapitools/client/model/ResourcesReadParamsTest.java
 src/test/java/org/openapitools/client/model/ResourcesReadResultContentsInnerTest.java
 src/test/java/org/openapitools/client/model/ResourcesReadResultTest.java
-src/test/java/org/openapitools/client/model/ResourcesResponseTest.java
-src/test/java/org/openapitools/client/model/ResourcesTest.java
 src/test/java/org/openapitools/client/model/RestorePointTest.java
 src/test/java/org/openapitools/client/model/RetrievalModeRefTest.java
 src/test/java/org/openapitools/client/model/RetrievalModeTest.java

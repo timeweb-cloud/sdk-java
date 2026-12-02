@@ -54,7 +54,7 @@ import org.openapitools.client.JSON;
 /**
  * ListAiSolutionTypes200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-18T14:55:45.877211Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-02T13:26:08.464499Z[Etc/UTC]")
 public class ListAiSolutionTypes200Response {
   public static final String SERIALIZED_NAME_AI_SOLUTION_TYPES = "ai_solution_types";
   @SerializedName(SERIALIZED_NAME_AI_SOLUTION_TYPES)

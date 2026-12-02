@@ -38,7 +38,6 @@ import org.openapitools.client.model.NodeGroupsResponse;
 import org.openapitools.client.model.NodesResponse;
 import org.openapitools.client.model.PresetsResponse;
 import org.openapitools.client.model.ReduceNodes;
-import org.openapitools.client.model.ResourcesResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -230,20 +229,6 @@ public class KubernetesApiTest {
         Integer limit = null;
         Integer offset = null;
         NodesResponse response = api.getClusterNodesFromGroup(clusterId, groupId, limit, offset);
-        // TODO: test validations
-    }
-
-    /**
-     * Получение ресурсов кластера
-     *
-     * Устаревший метод, работает только для старых кластеров. \\  Чтобы получить ресурсы кластера, отправьте GET-запрос в &#x60;/api/v1/k8s/clusters/{cluster_id}/resources&#x60;.
-     *
-     * @throws ApiException if the Api call fails
-     */
-    @Test
-    public void getClusterResourcesTest() throws ApiException {
-        Integer clusterId = null;
-        ResourcesResponse response = api.getClusterResources(clusterId);
         // TODO: test validations
     }
 

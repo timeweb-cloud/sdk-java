@@ -138,7 +138,7 @@ public class DatabasesApiTest {
     /**
      * Создание S3-бэкапа базы данных
      *
-     * Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;, и восстановиться из нее нельзя. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
+     * Метод устарел — используйте [POST /api/v1/dbs/{db_id}/backups](#operation/createDatabaseBackup).  Чтобы создать резервную копию кластера базы данных в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups&#x60;.   Тело запроса необязательно: единственное поле &#x60;comment&#x60; можно не передавать. Тело ответа будет представлять собой объект JSON с ключом &#x60;backup&#x60;.   Копия создается асинхронно. Пока она создается, ее статус — &#x60;running&#x60;. Дождитесь статуса &#x60;success&#x60;, опрашивая &#x60;/api/v2/databases/{db_id}/backups/{backup_id}&#x60;.
      *
      * @throws ApiException if the Api call fails
      */
@@ -541,21 +541,6 @@ public class DatabasesApiTest {
         Integer dbId = null;
         Integer backupId = null;
         api.restoreDatabaseFromBackup(dbId, backupId);
-        // TODO: test validations
-    }
-
-    /**
-     * Восстановление базы данных из S3-бэкапа
-     *
-     * Чтобы восстановить кластер базы данных из резервной копии в объектном хранилище, отправьте POST-запрос на &#x60;/api/v2/databases/{db_id}/backups/{backup_id}/restore&#x60;.   Тела запроса нет, тело ответа пустое. Восстановиться можно только из копии со статусом &#x60;success&#x60;.   Сразу после запуска кластер переходит в статус &#x60;backup_recovery&#x60;. Пока восстановление не завершится, создание, изменение и удаление резервных копий, а также повторный запуск восстановления недоступны.
-     *
-     * @throws ApiException if the Api call fails
-     */
-    @Test
-    public void restoreDatabaseFromS3BackupTest() throws ApiException {
-        Integer dbId = null;
-        UUID backupId = null;
-        api.restoreDatabaseFromS3Backup(dbId, backupId);
         // TODO: test validations
     }
 

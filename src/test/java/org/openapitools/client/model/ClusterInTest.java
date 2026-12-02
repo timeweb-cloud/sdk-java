@@ -84,22 +84,6 @@ public class ClusterInTest {
     }
 
     /**
-     * Test the property 'isIngress'
-     */
-    @Test
-    public void isIngressTest() {
-        // TODO: test isIngress
-    }
-
-    /**
-     * Test the property 'isK8sDashboard'
-     */
-    @Test
-    public void isK8sDashboardTest() {
-        // TODO: test isK8sDashboard
-    }
-
-    /**
      * Test the property 'presetId'
      */
     @Test
