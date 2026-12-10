@@ -14,6 +14,7 @@
 package org.openapitools.client.api;
 
 import org.openapitools.client.ApiException;
+import org.openapitools.client.model.ComponentsSchemasBaseError;
 import org.openapitools.client.model.GetAccountStatus403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
@@ -25,7 +26,11 @@ import org.openapitools.client.model.RegistryEdit;
 import org.openapitools.client.model.RegistryIn;
 import org.openapitools.client.model.RegistryResponse;
 import org.openapitools.client.model.RepositoriesResponse;
+import org.openapitools.client.model.RepositoriesTagsResponse;
+import org.openapitools.client.model.RetentionRulesListResponse;
+import org.openapitools.client.model.RetentionRulesResponse;
 import org.openapitools.client.model.SchemasPresetsResponse;
+import org.openapitools.client.model.UpdateRetentionRulesIn;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -125,6 +130,34 @@ public class ContainerRegistryApiTest {
     }
 
     /**
+     * Получение списка репозиториев и их тегов
+     *
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/repositories/tags&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getRegistryRepositoriesTagsTest() throws ApiException {
+        Integer registryId = null;
+        RepositoriesTagsResponse response = api.getRegistryRepositoriesTags(registryId);
+        // TODO: test validations
+    }
+
+    /**
+     * Получение правил политики удаления образов
+     *
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getRegistryRetentionRulesTest() throws ApiException {
+        Integer registryId = null;
+        RetentionRulesListResponse response = api.getRegistryRetentionRules(registryId);
+        // TODO: test validations
+    }
+
+    /**
      * Обновление информации о реестре
      *
      * Чтобы обновить информацию о реестре, отправьте PATCH-запрос в &#x60;/api/v1/container-registry/{registry_id}&#x60;
@@ -136,6 +169,21 @@ public class ContainerRegistryApiTest {
         Integer registryId = null;
         RegistryEdit registryEdit = null;
         RegistryResponse response = api.updateRegistry(registryId, registryEdit);
+        // TODO: test validations
+    }
+
+    /**
+     * Сохранение правил политики удаления образов
+     *
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;. Передача пустого массива &#x60;rules: []&#x60; удаляет все правила.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateRegistryRetentionRulesTest() throws ApiException {
+        Integer registryId = null;
+        UpdateRetentionRulesIn updateRetentionRulesIn = null;
+        RetentionRulesResponse response = api.updateRegistryRetentionRules(registryId, updateRetentionRulesIn);
         // TODO: test validations
     }
 

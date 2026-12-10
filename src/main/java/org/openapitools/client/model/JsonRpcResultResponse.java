@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * Успешный ответ JSON-RPC 2.0. Приходит в поле &#x60;data&#x60; события &#x60;message&#x60; потока &#x60;text/event-stream&#x60;
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-02T13:26:08.464499Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:01.253329Z[Etc/UTC]")
 public class JsonRpcResultResponse {
   /**
    * Версия протокола JSON-RPC, всегда &#x60;2.0&#x60;

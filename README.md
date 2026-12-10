@@ -2,7 +2,7 @@
 
 Timeweb Cloud API
 - API version: 1.0.0
-  - Build date: 2026-12-02T13:26:08.464499Z[Etc/UTC]
+  - Build date: 2026-12-10T10:12:01.253329Z[Etc/UTC]
 
 # Введение
 API Timeweb Cloud позволяет вам управлять ресурсами в облаке программным способом с использованием обычных HTTP-запросов.
@@ -459,7 +459,10 @@ Class | Method | HTTP request | Description
 *ContainerRegistryApi* | [**getRegistry**](docs/ContainerRegistryApi.md#getRegistry) | **GET** /api/v1/container-registry/{registry_id} | Получение информации о реестре
 *ContainerRegistryApi* | [**getRegistryPresets**](docs/ContainerRegistryApi.md#getRegistryPresets) | **GET** /api/v1/container-registry/presets | Получение списка тарифов
 *ContainerRegistryApi* | [**getRegistryRepositories**](docs/ContainerRegistryApi.md#getRegistryRepositories) | **GET** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
+*ContainerRegistryApi* | [**getRegistryRepositoriesTags**](docs/ContainerRegistryApi.md#getRegistryRepositoriesTags) | **GET** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
+*ContainerRegistryApi* | [**getRegistryRetentionRules**](docs/ContainerRegistryApi.md#getRegistryRetentionRules) | **GET** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
 *ContainerRegistryApi* | [**updateRegistry**](docs/ContainerRegistryApi.md#updateRegistry) | **PATCH** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
+*ContainerRegistryApi* | [**updateRegistryRetentionRules**](docs/ContainerRegistryApi.md#updateRegistryRetentionRules) | **PUT** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 *DatabasesApi* | [**createDatabaseBackup**](docs/DatabasesApi.md#createDatabaseBackup) | **POST** /api/v1/dbs/{db_id}/backups | Создание бэкапа базы данных
 *DatabasesApi* | [**createDatabaseBackupDownloadUrl**](docs/DatabasesApi.md#createDatabaseBackupDownloadUrl) | **POST** /api/v1/dbs/{db_id}/backups/{backup_id}/download-url | Получение ссылки для скачивания бэкапа базы данных
 *DatabasesApi* | [**createDatabaseCluster**](docs/DatabasesApi.md#createDatabaseCluster) | **POST** /api/v1/databases | Создание кластера базы данных
@@ -981,6 +984,7 @@ Class | Method | HTTP request | Description
  - [ConnectTelegram](docs/ConnectTelegram.md)
  - [ContainerRegistryPresetsInner](docs/ContainerRegistryPresetsInner.md)
  - [ContainerRegistryRepositoriesInner](docs/ContainerRegistryRepositoriesInner.md)
+ - [ContainerRegistryRepositoriesTagsInner](docs/ContainerRegistryRepositoriesTagsInner.md)
  - [CreateAdmin](docs/CreateAdmin.md)
  - [CreateAgent](docs/CreateAgent.md)
  - [CreateAgent201Response](docs/CreateAgent201Response.md)
@@ -1487,6 +1491,7 @@ Class | Method | HTTP request | Description
  - [Replica](docs/Replica.md)
  - [ReplicaDisk](docs/ReplicaDisk.md)
  - [RepositoriesResponse](docs/RepositoriesResponse.md)
+ - [RepositoriesTagsResponse](docs/RepositoriesTagsResponse.md)
  - [Repository](docs/Repository.md)
  - [ResetAiSolutionChat](docs/ResetAiSolutionChat.md)
  - [ResetAiSolutionChat200Response](docs/ResetAiSolutionChat200Response.md)
@@ -1498,6 +1503,11 @@ Class | Method | HTTP request | Description
  - [ResourcesReadResult](docs/ResourcesReadResult.md)
  - [ResourcesReadResultContentsInner](docs/ResourcesReadResultContentsInner.md)
  - [RestorePoint](docs/RestorePoint.md)
+ - [RetentionRuleIn](docs/RetentionRuleIn.md)
+ - [RetentionRuleOut](docs/RetentionRuleOut.md)
+ - [RetentionRulePeriod](docs/RetentionRulePeriod.md)
+ - [RetentionRulesListResponse](docs/RetentionRulesListResponse.md)
+ - [RetentionRulesResponse](docs/RetentionRulesResponse.md)
  - [RetrievalMode](docs/RetrievalMode.md)
  - [RetrievalModeRef](docs/RetrievalModeRef.md)
  - [RouterEdit](docs/RouterEdit.md)
@@ -1653,6 +1663,7 @@ Class | Method | HTTP request | Description
  - [UpdateNotificationSettingsRequestSettingsInnerChannels](docs/UpdateNotificationSettingsRequestSettingsInnerChannels.md)
  - [UpdatePerson](docs/UpdatePerson.md)
  - [UpdateProject](docs/UpdateProject.md)
+ - [UpdateRetentionRulesIn](docs/UpdateRetentionRulesIn.md)
  - [UpdateRule](docs/UpdateRule.md)
  - [UpdateS3Backup](docs/UpdateS3Backup.md)
  - [UpdateServer](docs/UpdateServer.md)

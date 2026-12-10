@@ -217,6 +217,7 @@ docs/ConnectTelegram.md
 docs/ContainerRegistryApi.md
 docs/ContainerRegistryPresetsInner.md
 docs/ContainerRegistryRepositoriesInner.md
+docs/ContainerRegistryRepositoriesTagsInner.md
 docs/CreateAdmin.md
 docs/CreateAgent.md
 docs/CreateAgent201Response.md
@@ -737,6 +738,7 @@ docs/RemoveIps.md
 docs/Replica.md
 docs/ReplicaDisk.md
 docs/RepositoriesResponse.md
+docs/RepositoriesTagsResponse.md
 docs/Repository.md
 docs/ResetAiSolutionChat.md
 docs/ResetAiSolutionChat200Response.md
@@ -748,6 +750,11 @@ docs/ResourcesReadParams.md
 docs/ResourcesReadResult.md
 docs/ResourcesReadResultContentsInner.md
 docs/RestorePoint.md
+docs/RetentionRuleIn.md
+docs/RetentionRuleOut.md
+docs/RetentionRulePeriod.md
+docs/RetentionRulesListResponse.md
+docs/RetentionRulesResponse.md
 docs/RetrievalMode.md
 docs/RetrievalModeRef.md
 docs/RouterEdit.md
@@ -907,6 +914,7 @@ docs/UpdateNotificationSettingsRequestSettingsInner.md
 docs/UpdateNotificationSettingsRequestSettingsInnerChannels.md
 docs/UpdatePerson.md
 docs/UpdateProject.md
+docs/UpdateRetentionRulesIn.md
 docs/UpdateRule.md
 docs/UpdateS3Backup.md
 docs/UpdateServer.md
@@ -1201,6 +1209,7 @@ src/main/java/org/openapitools/client/model/ConnectSkills.java
 src/main/java/org/openapitools/client/model/ConnectTelegram.java
 src/main/java/org/openapitools/client/model/ContainerRegistryPresetsInner.java
 src/main/java/org/openapitools/client/model/ContainerRegistryRepositoriesInner.java
+src/main/java/org/openapitools/client/model/ContainerRegistryRepositoriesTagsInner.java
 src/main/java/org/openapitools/client/model/CreateAdmin.java
 src/main/java/org/openapitools/client/model/CreateAgent.java
 src/main/java/org/openapitools/client/model/CreateAgent201Response.java
@@ -1707,6 +1716,7 @@ src/main/java/org/openapitools/client/model/RemoveIps.java
 src/main/java/org/openapitools/client/model/Replica.java
 src/main/java/org/openapitools/client/model/ReplicaDisk.java
 src/main/java/org/openapitools/client/model/RepositoriesResponse.java
+src/main/java/org/openapitools/client/model/RepositoriesTagsResponse.java
 src/main/java/org/openapitools/client/model/Repository.java
 src/main/java/org/openapitools/client/model/ResetAiSolutionChat.java
 src/main/java/org/openapitools/client/model/ResetAiSolutionChat200Response.java
@@ -1718,6 +1728,11 @@ src/main/java/org/openapitools/client/model/ResourcesReadParams.java
 src/main/java/org/openapitools/client/model/ResourcesReadResult.java
 src/main/java/org/openapitools/client/model/ResourcesReadResultContentsInner.java
 src/main/java/org/openapitools/client/model/RestorePoint.java
+src/main/java/org/openapitools/client/model/RetentionRuleIn.java
+src/main/java/org/openapitools/client/model/RetentionRuleOut.java
+src/main/java/org/openapitools/client/model/RetentionRulePeriod.java
+src/main/java/org/openapitools/client/model/RetentionRulesListResponse.java
+src/main/java/org/openapitools/client/model/RetentionRulesResponse.java
 src/main/java/org/openapitools/client/model/RetrievalMode.java
 src/main/java/org/openapitools/client/model/RetrievalModeRef.java
 src/main/java/org/openapitools/client/model/RouterEdit.java
@@ -1873,6 +1888,7 @@ src/main/java/org/openapitools/client/model/UpdateNotificationSettingsRequestSet
 src/main/java/org/openapitools/client/model/UpdateNotificationSettingsRequestSettingsInnerChannels.java
 src/main/java/org/openapitools/client/model/UpdatePerson.java
 src/main/java/org/openapitools/client/model/UpdateProject.java
+src/main/java/org/openapitools/client/model/UpdateRetentionRulesIn.java
 src/main/java/org/openapitools/client/model/UpdateRule.java
 src/main/java/org/openapitools/client/model/UpdateS3Backup.java
 src/main/java/org/openapitools/client/model/UpdateServer.java
@@ -2139,6 +2155,7 @@ src/test/java/org/openapitools/client/model/ConnectSkillsTest.java
 src/test/java/org/openapitools/client/model/ConnectTelegramTest.java
 src/test/java/org/openapitools/client/model/ContainerRegistryPresetsInnerTest.java
 src/test/java/org/openapitools/client/model/ContainerRegistryRepositoriesInnerTest.java
+src/test/java/org/openapitools/client/model/ContainerRegistryRepositoriesTagsInnerTest.java
 src/test/java/org/openapitools/client/model/CreateAdminTest.java
 src/test/java/org/openapitools/client/model/CreateAgent201ResponseTest.java
 src/test/java/org/openapitools/client/model/CreateAgentBotTelegramBot201ResponseTest.java
@@ -2645,6 +2662,7 @@ src/test/java/org/openapitools/client/model/RemoveIpsTest.java
 src/test/java/org/openapitools/client/model/ReplicaDiskTest.java
 src/test/java/org/openapitools/client/model/ReplicaTest.java
 src/test/java/org/openapitools/client/model/RepositoriesResponseTest.java
+src/test/java/org/openapitools/client/model/RepositoriesTagsResponseTest.java
 src/test/java/org/openapitools/client/model/RepositoryTest.java
 src/test/java/org/openapitools/client/model/ResetAiSolutionChat200ResponseTest.java
 src/test/java/org/openapitools/client/model/ResetAiSolutionChatTest.java
@@ -2656,6 +2674,11 @@ src/test/java/org/openapitools/client/model/ResourcesReadParamsTest.java
 src/test/java/org/openapitools/client/model/ResourcesReadResultContentsInnerTest.java
 src/test/java/org/openapitools/client/model/ResourcesReadResultTest.java
 src/test/java/org/openapitools/client/model/RestorePointTest.java
+src/test/java/org/openapitools/client/model/RetentionRuleInTest.java
+src/test/java/org/openapitools/client/model/RetentionRuleOutTest.java
+src/test/java/org/openapitools/client/model/RetentionRulePeriodTest.java
+src/test/java/org/openapitools/client/model/RetentionRulesListResponseTest.java
+src/test/java/org/openapitools/client/model/RetentionRulesResponseTest.java
 src/test/java/org/openapitools/client/model/RetrievalModeRefTest.java
 src/test/java/org/openapitools/client/model/RetrievalModeTest.java
 src/test/java/org/openapitools/client/model/RouterEditTest.java
@@ -2811,6 +2834,7 @@ src/test/java/org/openapitools/client/model/UpdateNotificationSettingsRequestSet
 src/test/java/org/openapitools/client/model/UpdateNotificationSettingsRequestTest.java
 src/test/java/org/openapitools/client/model/UpdatePersonTest.java
 src/test/java/org/openapitools/client/model/UpdateProjectTest.java
+src/test/java/org/openapitools/client/model/UpdateRetentionRulesInTest.java
 src/test/java/org/openapitools/client/model/UpdateRuleTest.java
 src/test/java/org/openapitools/client/model/UpdateS3BackupTest.java
 src/test/java/org/openapitools/client/model/UpdateServerConfiguratorTest.java

@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import org.openapitools.client.model.ComponentsSchemasBaseError;
 import org.openapitools.client.model.GetAccountStatus403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
@@ -38,7 +39,11 @@ import org.openapitools.client.model.RegistryEdit;
 import org.openapitools.client.model.RegistryIn;
 import org.openapitools.client.model.RegistryResponse;
 import org.openapitools.client.model.RepositoriesResponse;
+import org.openapitools.client.model.RepositoriesTagsResponse;
+import org.openapitools.client.model.RetentionRulesListResponse;
+import org.openapitools.client.model.RetentionRulesResponse;
 import org.openapitools.client.model.SchemasPresetsResponse;
+import org.openapitools.client.model.UpdateRetentionRulesIn;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -910,6 +915,300 @@ public class ContainerRegistryApi {
         return localVarCall;
     }
     /**
+     * Build call for getRegistryRepositoriesTags
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список репозиториев и их тегов </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка получения списка репозиториев или тегов из реестра </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания ответа от реестра </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryRepositoriesTagsCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/repositories/tags"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRegistryRepositoriesTagsValidateBeforeCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling getRegistryRepositoriesTags(Async)");
+        }
+
+        return getRegistryRepositoriesTagsCall(registryId, _callback);
+
+    }
+
+    /**
+     * Получение списка репозиториев и их тегов
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/repositories/tags&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return RepositoriesTagsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список репозиториев и их тегов </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка получения списка репозиториев или тегов из реестра </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания ответа от реестра </td><td>  -  </td></tr>
+     </table>
+     */
+    public RepositoriesTagsResponse getRegistryRepositoriesTags(Integer registryId) throws ApiException {
+        ApiResponse<RepositoriesTagsResponse> localVarResp = getRegistryRepositoriesTagsWithHttpInfo(registryId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Получение списка репозиториев и их тегов
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/repositories/tags&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return ApiResponse&lt;RepositoriesTagsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список репозиториев и их тегов </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка получения списка репозиториев или тегов из реестра </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания ответа от реестра </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RepositoriesTagsResponse> getRegistryRepositoriesTagsWithHttpInfo(Integer registryId) throws ApiException {
+        okhttp3.Call localVarCall = getRegistryRepositoriesTagsValidateBeforeCall(registryId, null);
+        Type localVarReturnType = new TypeToken<RepositoriesTagsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Получение списка репозиториев и их тегов (asynchronously)
+     * Чтобы получить облегчённый список репозиториев и имён их тегов без метаданных манифестов, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/repositories/tags&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список репозиториев и их тегов </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка получения списка репозиториев или тегов из реестра </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания ответа от реестра </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryRepositoriesTagsAsync(Integer registryId, final ApiCallback<RepositoriesTagsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRegistryRepositoriesTagsValidateBeforeCall(registryId, _callback);
+        Type localVarReturnType = new TypeToken<RepositoriesTagsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getRegistryRetentionRules
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryRetentionRulesCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/retention-rules"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRegistryRetentionRulesValidateBeforeCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling getRegistryRetentionRules(Async)");
+        }
+
+        return getRegistryRetentionRulesCall(registryId, _callback);
+
+    }
+
+    /**
+     * Получение правил политики удаления образов
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return RetentionRulesListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetentionRulesListResponse getRegistryRetentionRules(Integer registryId) throws ApiException {
+        ApiResponse<RetentionRulesListResponse> localVarResp = getRegistryRetentionRulesWithHttpInfo(registryId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Получение правил политики удаления образов
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return ApiResponse&lt;RetentionRulesListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetentionRulesListResponse> getRegistryRetentionRulesWithHttpInfo(Integer registryId) throws ApiException {
+        okhttp3.Call localVarCall = getRegistryRetentionRulesValidateBeforeCall(registryId, null);
+        Type localVarReturnType = new TypeToken<RetentionRulesListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Получение правил политики удаления образов (asynchronously)
+     * Чтобы получить список правил политики удаления (GC) реестра контейнеров, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryRetentionRulesAsync(Integer registryId, final ApiCallback<RetentionRulesListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRegistryRetentionRulesValidateBeforeCall(registryId, _callback);
+        Type localVarReturnType = new TypeToken<RetentionRulesListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for updateRegistry
      * @param registryId ID реестра (required)
      * @param registryEdit  (required)
@@ -1063,6 +1362,175 @@ public class ContainerRegistryApi {
 
         okhttp3.Call localVarCall = updateRegistryValidateBeforeCall(registryId, registryEdit, _callback);
         Type localVarReturnType = new TypeToken<RegistryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for updateRegistryRetentionRules
+     * @param registryId ID реестра контейнеров (required)
+     * @param updateRetentionRulesIn  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Обновлённый список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Конфликт правил, реестр не запущен или уже выполняется синхронизация политик </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка синхронизации политик удаления </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания синхронизации политик удаления </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateRegistryRetentionRulesCall(Integer registryId, UpdateRetentionRulesIn updateRetentionRulesIn, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateRetentionRulesIn;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/retention-rules"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateRegistryRetentionRulesValidateBeforeCall(Integer registryId, UpdateRetentionRulesIn updateRetentionRulesIn, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling updateRegistryRetentionRules(Async)");
+        }
+
+        // verify the required parameter 'updateRetentionRulesIn' is set
+        if (updateRetentionRulesIn == null) {
+            throw new ApiException("Missing the required parameter 'updateRetentionRulesIn' when calling updateRegistryRetentionRules(Async)");
+        }
+
+        return updateRegistryRetentionRulesCall(registryId, updateRetentionRulesIn, _callback);
+
+    }
+
+    /**
+     * Сохранение правил политики удаления образов
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;. Передача пустого массива &#x60;rules: []&#x60; удаляет все правила.
+     * @param registryId ID реестра контейнеров (required)
+     * @param updateRetentionRulesIn  (required)
+     * @return RetentionRulesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Обновлённый список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Конфликт правил, реестр не запущен или уже выполняется синхронизация политик </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка синхронизации политик удаления </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания синхронизации политик удаления </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetentionRulesResponse updateRegistryRetentionRules(Integer registryId, UpdateRetentionRulesIn updateRetentionRulesIn) throws ApiException {
+        ApiResponse<RetentionRulesResponse> localVarResp = updateRegistryRetentionRulesWithHttpInfo(registryId, updateRetentionRulesIn);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Сохранение правил политики удаления образов
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;. Передача пустого массива &#x60;rules: []&#x60; удаляет все правила.
+     * @param registryId ID реестра контейнеров (required)
+     * @param updateRetentionRulesIn  (required)
+     * @return ApiResponse&lt;RetentionRulesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Обновлённый список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Конфликт правил, реестр не запущен или уже выполняется синхронизация политик </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка синхронизации политик удаления </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания синхронизации политик удаления </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetentionRulesResponse> updateRegistryRetentionRulesWithHttpInfo(Integer registryId, UpdateRetentionRulesIn updateRetentionRulesIn) throws ApiException {
+        okhttp3.Call localVarCall = updateRegistryRetentionRulesValidateBeforeCall(registryId, updateRetentionRulesIn, null);
+        Type localVarReturnType = new TypeToken<RetentionRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Сохранение правил политики удаления образов (asynchronously)
+     * Чтобы полностью обновить правила политики удаления (GC) реестра контейнеров, отправьте PUT-запрос на &#x60;/api/v1/container-registry/{registry_id}/retention-rules&#x60;. Передача пустого массива &#x60;rules: []&#x60; удаляет все правила.
+     * @param registryId ID реестра контейнеров (required)
+     * @param updateRetentionRulesIn  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Обновлённый список правил политики удаления </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Конфликт правил, реестр не запущен или уже выполняется синхронизация политик </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка синхронизации политик удаления </td><td>  -  </td></tr>
+        <tr><td> 504 </td><td> Превышено время ожидания синхронизации политик удаления </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateRegistryRetentionRulesAsync(Integer registryId, UpdateRetentionRulesIn updateRetentionRulesIn, final ApiCallback<RetentionRulesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateRegistryRetentionRulesValidateBeforeCall(registryId, updateRetentionRulesIn, _callback);
+        Type localVarReturnType = new TypeToken<RetentionRulesResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
