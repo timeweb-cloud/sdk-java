@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * Новые настройки автобэкапов базы данных. При значении &#x60;is_enabled&#x60;: &#x60;true&#x60; поля &#x60;copy_count&#x60;, &#x60;creation_start_at&#x60;, &#x60;interval&#x60; и &#x60;day_of_week&#x60; являются обязательными.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:01.253329Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
 public class UpdateAutoBackup {
   public static final String SERIALIZED_NAME_IS_ENABLED = "is_enabled";
   @SerializedName(SERIALIZED_NAME_IS_ENABLED)

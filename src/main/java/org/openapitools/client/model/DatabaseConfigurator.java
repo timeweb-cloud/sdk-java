@@ -55,7 +55,7 @@ import org.openapitools.client.JSON;
 /**
  * Конфигуратор кластера базы данных — произвольная конфигурация ресурсов вместо готового тарифа
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:01.253329Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
 public class DatabaseConfigurator {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

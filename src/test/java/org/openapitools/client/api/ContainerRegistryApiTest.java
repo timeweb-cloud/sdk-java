@@ -15,6 +15,8 @@ package org.openapitools.client.api;
 
 import org.openapitools.client.ApiException;
 import org.openapitools.client.model.ComponentsSchemasBaseError;
+import java.io.File;
+import org.openapitools.client.model.GcScansListResponse;
 import org.openapitools.client.model.GetAccountStatus403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
@@ -30,6 +32,7 @@ import org.openapitools.client.model.RepositoriesTagsResponse;
 import org.openapitools.client.model.RetentionRulesListResponse;
 import org.openapitools.client.model.RetentionRulesResponse;
 import org.openapitools.client.model.SchemasPresetsResponse;
+import org.openapitools.client.model.StartGcScanResponse;
 import org.openapitools.client.model.UpdateRetentionRulesIn;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -103,6 +106,39 @@ public class ContainerRegistryApiTest {
     }
 
     /**
+     * Скачивание текстового отчёта сканирования реестра
+     *
+     * Чтобы скачать &#x60;.txt&#x60;-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getRegistryGcScanReportTest() throws ApiException {
+        Integer registryId = null;
+        Integer scanId = null;
+        String lang = null;
+        String tz = null;
+        File response = api.getRegistryGcScanReport(registryId, scanId, lang, tz);
+        // TODO: test validations
+    }
+
+    /**
+     * Получение истории сканирований реестра
+     *
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения &#x60;is_running&#x60;, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getRegistryGcScansTest() throws ApiException {
+        Integer registryId = null;
+        Integer limit = null;
+        Integer offset = null;
+        GcScansListResponse response = api.getRegistryGcScans(registryId, limit, offset);
+        // TODO: test validations
+    }
+
+    /**
      * Получение списка тарифов
      *
      * Чтобы получить список тарифов, отправьте GET-запрос в &#x60;/api/v1/container-registry/presets&#x60;.
@@ -154,6 +190,20 @@ public class ContainerRegistryApiTest {
     public void getRegistryRetentionRulesTest() throws ApiException {
         Integer registryId = null;
         RetentionRulesListResponse response = api.getRegistryRetentionRules(registryId);
+        // TODO: test validations
+    }
+
+    /**
+     * Запуск ручного сканирования реестра
+     *
+     * Чтобы асинхронно запустить пробное (&#x60;dry-run&#x60;) сканирование реестра без удаления образов, отправьте POST-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;. Статус завершения можно отслеживать через GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60; по полю &#x60;is_running&#x60;.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void startRegistryGcScanTest() throws ApiException {
+        Integer registryId = null;
+        StartGcScanResponse response = api.startRegistryGcScan(registryId);
         // TODO: test validations
     }
 

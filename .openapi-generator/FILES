@@ -419,6 +419,8 @@ docs/ForwardingOutgoingIsDisabled.md
 docs/ForwardingOutgoingIsEnabled.md
 docs/Frameworks.md
 docs/Free.md
+docs/GcScanOut.md
+docs/GcScansListResponse.md
 docs/GetAccountStatus200Response.md
 docs/GetAccountStatus403Response.md
 docs/GetAgentBotMaxBots200Response.md
@@ -660,6 +662,7 @@ docs/MasterPresetOutApi.md
 docs/McpApi.md
 docs/Meta.md
 docs/Meta1.md
+docs/Meta2.md
 docs/Model.md
 docs/ModelBatch.md
 docs/ModelParamInfo.md
@@ -829,6 +832,7 @@ docs/SpamProtectionIsEnabled.md
 docs/SshApi.md
 docs/SshKey.md
 docs/SshKeyUsedByInner.md
+docs/StartGcScanResponse.md
 docs/StaticRouteIn.md
 docs/StaticRouteOut.md
 docs/StaticRouteResponse.md
@@ -1406,6 +1410,8 @@ src/main/java/org/openapitools/client/model/ForwardingOutgoingIsDisabled.java
 src/main/java/org/openapitools/client/model/ForwardingOutgoingIsEnabled.java
 src/main/java/org/openapitools/client/model/Frameworks.java
 src/main/java/org/openapitools/client/model/Free.java
+src/main/java/org/openapitools/client/model/GcScanOut.java
+src/main/java/org/openapitools/client/model/GcScansListResponse.java
 src/main/java/org/openapitools/client/model/GetAccountStatus200Response.java
 src/main/java/org/openapitools/client/model/GetAccountStatus403Response.java
 src/main/java/org/openapitools/client/model/GetAgentBotMaxBots200Response.java
@@ -1641,6 +1647,7 @@ src/main/java/org/openapitools/client/model/MailboxesBatchV2.java
 src/main/java/org/openapitools/client/model/MasterPresetOutApi.java
 src/main/java/org/openapitools/client/model/Meta.java
 src/main/java/org/openapitools/client/model/Meta1.java
+src/main/java/org/openapitools/client/model/Meta2.java
 src/main/java/org/openapitools/client/model/Model.java
 src/main/java/org/openapitools/client/model/ModelBatch.java
 src/main/java/org/openapitools/client/model/ModelParamInfo.java
@@ -1803,6 +1810,7 @@ src/main/java/org/openapitools/client/model/SpamProtectionIsDisabled.java
 src/main/java/org/openapitools/client/model/SpamProtectionIsEnabled.java
 src/main/java/org/openapitools/client/model/SshKey.java
 src/main/java/org/openapitools/client/model/SshKeyUsedByInner.java
+src/main/java/org/openapitools/client/model/StartGcScanResponse.java
 src/main/java/org/openapitools/client/model/StaticRouteIn.java
 src/main/java/org/openapitools/client/model/StaticRouteOut.java
 src/main/java/org/openapitools/client/model/StaticRouteResponse.java
@@ -2352,6 +2360,8 @@ src/test/java/org/openapitools/client/model/ForwardingOutgoingIsDisabledTest.jav
 src/test/java/org/openapitools/client/model/ForwardingOutgoingIsEnabledTest.java
 src/test/java/org/openapitools/client/model/FrameworksTest.java
 src/test/java/org/openapitools/client/model/FreeTest.java
+src/test/java/org/openapitools/client/model/GcScanOutTest.java
+src/test/java/org/openapitools/client/model/GcScansListResponseTest.java
 src/test/java/org/openapitools/client/model/GetAccountStatus200ResponseTest.java
 src/test/java/org/openapitools/client/model/GetAccountStatus403ResponseTest.java
 src/test/java/org/openapitools/client/model/GetAgentBotMaxBots200ResponseMetaTest.java
@@ -2586,6 +2596,7 @@ src/test/java/org/openapitools/client/model/MailboxV2Test.java
 src/test/java/org/openapitools/client/model/MailboxesBatchV2Test.java
 src/test/java/org/openapitools/client/model/MasterPresetOutApiTest.java
 src/test/java/org/openapitools/client/model/Meta1Test.java
+src/test/java/org/openapitools/client/model/Meta2Test.java
 src/test/java/org/openapitools/client/model/MetaTest.java
 src/test/java/org/openapitools/client/model/ModelBatchTest.java
 src/test/java/org/openapitools/client/model/ModelParamInfoTest.java
@@ -2749,6 +2760,7 @@ src/test/java/org/openapitools/client/model/SpamProtectionIsDisabledTest.java
 src/test/java/org/openapitools/client/model/SpamProtectionIsEnabledTest.java
 src/test/java/org/openapitools/client/model/SshKeyTest.java
 src/test/java/org/openapitools/client/model/SshKeyUsedByInnerTest.java
+src/test/java/org/openapitools/client/model/StartGcScanResponseTest.java
 src/test/java/org/openapitools/client/model/StaticRouteInTest.java
 src/test/java/org/openapitools/client/model/StaticRouteOutTest.java
 src/test/java/org/openapitools/client/model/StaticRouteResponseTest.java

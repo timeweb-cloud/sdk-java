@@ -54,7 +54,7 @@ import org.openapitools.client.JSON;
 /**
  * GetAgentToolTemplates200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:01.253329Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
 public class GetAgentToolTemplates200Response {
   public static final String SERIALIZED_NAME_TOOL_TEMPLATES = "tool_templates";
   @SerializedName(SERIALIZED_NAME_TOOL_TEMPLATES)

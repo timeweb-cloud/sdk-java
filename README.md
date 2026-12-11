@@ -2,7 +2,7 @@
 
 Timeweb Cloud API
 - API version: 1.0.0
-  - Build date: 2026-12-10T10:12:01.253329Z[Etc/UTC]
+  - Build date: 2026-12-11T13:00:52.730955Z[Etc/UTC]
 
 # Введение
 API Timeweb Cloud позволяет вам управлять ресурсами в облаке программным способом с использованием обычных HTTP-запросов.
@@ -457,10 +457,13 @@ Class | Method | HTTP request | Description
 *ContainerRegistryApi* | [**deleteRegistry**](docs/ContainerRegistryApi.md#deleteRegistry) | **DELETE** /api/v1/container-registry/{registry_id} | Удаление реестра
 *ContainerRegistryApi* | [**getRegistries**](docs/ContainerRegistryApi.md#getRegistries) | **GET** /api/v1/container-registry | Получение списка реестров контейнеров
 *ContainerRegistryApi* | [**getRegistry**](docs/ContainerRegistryApi.md#getRegistry) | **GET** /api/v1/container-registry/{registry_id} | Получение информации о реестре
+*ContainerRegistryApi* | [**getRegistryGcScanReport**](docs/ContainerRegistryApi.md#getRegistryGcScanReport) | **GET** /api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report | Скачивание текстового отчёта сканирования реестра
+*ContainerRegistryApi* | [**getRegistryGcScans**](docs/ContainerRegistryApi.md#getRegistryGcScans) | **GET** /api/v1/container-registry/{registry_id}/gc-scans | Получение истории сканирований реестра
 *ContainerRegistryApi* | [**getRegistryPresets**](docs/ContainerRegistryApi.md#getRegistryPresets) | **GET** /api/v1/container-registry/presets | Получение списка тарифов
 *ContainerRegistryApi* | [**getRegistryRepositories**](docs/ContainerRegistryApi.md#getRegistryRepositories) | **GET** /api/v1/container-registry/{registry_id}/repositories | Получение списка репозиториев
 *ContainerRegistryApi* | [**getRegistryRepositoriesTags**](docs/ContainerRegistryApi.md#getRegistryRepositoriesTags) | **GET** /api/v1/container-registry/{registry_id}/repositories/tags | Получение списка репозиториев и их тегов
 *ContainerRegistryApi* | [**getRegistryRetentionRules**](docs/ContainerRegistryApi.md#getRegistryRetentionRules) | **GET** /api/v1/container-registry/{registry_id}/retention-rules | Получение правил политики удаления образов
+*ContainerRegistryApi* | [**startRegistryGcScan**](docs/ContainerRegistryApi.md#startRegistryGcScan) | **POST** /api/v1/container-registry/{registry_id}/gc-scans | Запуск ручного сканирования реестра
 *ContainerRegistryApi* | [**updateRegistry**](docs/ContainerRegistryApi.md#updateRegistry) | **PATCH** /api/v1/container-registry/{registry_id} | Обновление информации о реестре
 *ContainerRegistryApi* | [**updateRegistryRetentionRules**](docs/ContainerRegistryApi.md#updateRegistryRetentionRules) | **PUT** /api/v1/container-registry/{registry_id}/retention-rules | Сохранение правил политики удаления образов
 *DatabasesApi* | [**createDatabaseBackup**](docs/DatabasesApi.md#createDatabaseBackup) | **POST** /api/v1/dbs/{db_id}/backups | Создание бэкапа базы данных
@@ -1181,6 +1184,8 @@ Class | Method | HTTP request | Description
  - [ForwardingOutgoingIsEnabled](docs/ForwardingOutgoingIsEnabled.md)
  - [Frameworks](docs/Frameworks.md)
  - [Free](docs/Free.md)
+ - [GcScanOut](docs/GcScanOut.md)
+ - [GcScansListResponse](docs/GcScansListResponse.md)
  - [GetAccountStatus200Response](docs/GetAccountStatus200Response.md)
  - [GetAccountStatus403Response](docs/GetAccountStatus403Response.md)
  - [GetAgentBotMaxBots200Response](docs/GetAgentBotMaxBots200Response.md)
@@ -1416,6 +1421,7 @@ Class | Method | HTTP request | Description
  - [MasterPresetOutApi](docs/MasterPresetOutApi.md)
  - [Meta](docs/Meta.md)
  - [Meta1](docs/Meta1.md)
+ - [Meta2](docs/Meta2.md)
  - [Model](docs/Model.md)
  - [ModelBatch](docs/ModelBatch.md)
  - [ModelParamInfo](docs/ModelParamInfo.md)
@@ -1578,6 +1584,7 @@ Class | Method | HTTP request | Description
  - [SpamProtectionIsEnabled](docs/SpamProtectionIsEnabled.md)
  - [SshKey](docs/SshKey.md)
  - [SshKeyUsedByInner](docs/SshKeyUsedByInner.md)
+ - [StartGcScanResponse](docs/StartGcScanResponse.md)
  - [StaticRouteIn](docs/StaticRouteIn.md)
  - [StaticRouteOut](docs/StaticRouteOut.md)
  - [StaticRouteResponse](docs/StaticRouteResponse.md)

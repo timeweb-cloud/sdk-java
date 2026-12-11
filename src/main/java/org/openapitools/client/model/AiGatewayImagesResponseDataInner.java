@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * Изображение
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T10:12:01.253329Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
 public class AiGatewayImagesResponseDataInner {
   public static final String SERIALIZED_NAME_B64_JSON = "b64_json";
   @SerializedName(SERIALIZED_NAME_B64_JSON)

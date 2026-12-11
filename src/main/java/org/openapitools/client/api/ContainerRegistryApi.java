@@ -28,6 +28,8 @@ import java.io.IOException;
 
 
 import org.openapitools.client.model.ComponentsSchemasBaseError;
+import java.io.File;
+import org.openapitools.client.model.GcScansListResponse;
 import org.openapitools.client.model.GetAccountStatus403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
@@ -43,6 +45,7 @@ import org.openapitools.client.model.RepositoriesTagsResponse;
 import org.openapitools.client.model.RetentionRulesListResponse;
 import org.openapitools.client.model.RetentionRulesResponse;
 import org.openapitools.client.model.SchemasPresetsResponse;
+import org.openapitools.client.model.StartGcScanResponse;
 import org.openapitools.client.model.UpdateRetentionRulesIn;
 
 import java.lang.reflect.Type;
@@ -647,6 +650,335 @@ public class ContainerRegistryApi {
         return localVarCall;
     }
     /**
+     * Build call for getRegistryGcScanReport
+     * @param registryId ID реестра контейнеров (required)
+     * @param scanId ID сканирования (required)
+     * @param lang Язык отчёта (optional, default to RU)
+     * @param tz IANA-таймзона для форматирования даты в отчёте (optional, default to Europe/Moscow)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> TXT-файл отчёта сканирования реестра </td><td>  * Content-Type - MIME-тип файла <br>  * Content-Disposition - &#x60;attachment&#x60; с именем файла отчёта <br>  * Content-Length - Размер файла в байтах <br>  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryGcScanReportCall(Integer registryId, Integer scanId, String lang, String tz, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()))
+            .replace("{" + "scan_id" + "}", localVarApiClient.escapeString(scanId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (lang != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("lang", lang));
+        }
+
+        if (tz != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("tz", tz));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRegistryGcScanReportValidateBeforeCall(Integer registryId, Integer scanId, String lang, String tz, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling getRegistryGcScanReport(Async)");
+        }
+
+        // verify the required parameter 'scanId' is set
+        if (scanId == null) {
+            throw new ApiException("Missing the required parameter 'scanId' when calling getRegistryGcScanReport(Async)");
+        }
+
+        return getRegistryGcScanReportCall(registryId, scanId, lang, tz, _callback);
+
+    }
+
+    /**
+     * Скачивание текстового отчёта сканирования реестра
+     * Чтобы скачать &#x60;.txt&#x60;-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param scanId ID сканирования (required)
+     * @param lang Язык отчёта (optional, default to RU)
+     * @param tz IANA-таймзона для форматирования даты в отчёте (optional, default to Europe/Moscow)
+     * @return File
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> TXT-файл отчёта сканирования реестра </td><td>  * Content-Type - MIME-тип файла <br>  * Content-Disposition - &#x60;attachment&#x60; с именем файла отчёта <br>  * Content-Length - Размер файла в байтах <br>  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public File getRegistryGcScanReport(Integer registryId, Integer scanId, String lang, String tz) throws ApiException {
+        ApiResponse<File> localVarResp = getRegistryGcScanReportWithHttpInfo(registryId, scanId, lang, tz);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Скачивание текстового отчёта сканирования реестра
+     * Чтобы скачать &#x60;.txt&#x60;-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param scanId ID сканирования (required)
+     * @param lang Язык отчёта (optional, default to RU)
+     * @param tz IANA-таймзона для форматирования даты в отчёте (optional, default to Europe/Moscow)
+     * @return ApiResponse&lt;File&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> TXT-файл отчёта сканирования реестра </td><td>  * Content-Type - MIME-тип файла <br>  * Content-Disposition - &#x60;attachment&#x60; с именем файла отчёта <br>  * Content-Length - Размер файла в байтах <br>  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<File> getRegistryGcScanReportWithHttpInfo(Integer registryId, Integer scanId, String lang, String tz) throws ApiException {
+        okhttp3.Call localVarCall = getRegistryGcScanReportValidateBeforeCall(registryId, scanId, lang, tz, null);
+        Type localVarReturnType = new TypeToken<File>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Скачивание текстового отчёта сканирования реестра (asynchronously)
+     * Чтобы скачать &#x60;.txt&#x60;-отчёт по выбранному сканированию с перечнем тегов к удалению, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans/{scan_id}/report&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param scanId ID сканирования (required)
+     * @param lang Язык отчёта (optional, default to RU)
+     * @param tz IANA-таймзона для форматирования даты в отчёте (optional, default to Europe/Moscow)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> TXT-файл отчёта сканирования реестра </td><td>  * Content-Type - MIME-тип файла <br>  * Content-Disposition - &#x60;attachment&#x60; с именем файла отчёта <br>  * Content-Length - Размер файла в байтах <br>  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryGcScanReportAsync(Integer registryId, Integer scanId, String lang, String tz, final ApiCallback<File> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRegistryGcScanReportValidateBeforeCall(registryId, scanId, lang, tz, _callback);
+        Type localVarReturnType = new TypeToken<File>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getRegistryGcScans
+     * @param registryId ID реестра контейнеров (required)
+     * @param limit Размер страницы (optional, default to 10)
+     * @param offset Смещение страницы (optional, default to 0)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список завершённых сканирований и статус текущего прогона </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryGcScansCall(Integer registryId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/gc-scans"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (offset != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("offset", offset));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getRegistryGcScansValidateBeforeCall(Integer registryId, Integer limit, Integer offset, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling getRegistryGcScans(Async)");
+        }
+
+        return getRegistryGcScansCall(registryId, limit, offset, _callback);
+
+    }
+
+    /**
+     * Получение истории сканирований реестра
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения &#x60;is_running&#x60;, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param limit Размер страницы (optional, default to 10)
+     * @param offset Смещение страницы (optional, default to 0)
+     * @return GcScansListResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список завершённых сканирований и статус текущего прогона </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public GcScansListResponse getRegistryGcScans(Integer registryId, Integer limit, Integer offset) throws ApiException {
+        ApiResponse<GcScansListResponse> localVarResp = getRegistryGcScansWithHttpInfo(registryId, limit, offset);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Получение истории сканирований реестра
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения &#x60;is_running&#x60;, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param limit Размер страницы (optional, default to 10)
+     * @param offset Смещение страницы (optional, default to 0)
+     * @return ApiResponse&lt;GcScansListResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список завершённых сканирований и статус текущего прогона </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<GcScansListResponse> getRegistryGcScansWithHttpInfo(Integer registryId, Integer limit, Integer offset) throws ApiException {
+        okhttp3.Call localVarCall = getRegistryGcScansValidateBeforeCall(registryId, limit, offset, null);
+        Type localVarReturnType = new TypeToken<GcScansListResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Получение истории сканирований реестра (asynchronously)
+     * Чтобы получить пагинированный список завершённых ручных сканирований реестра контейнеров и флаг текущего выполнения &#x60;is_running&#x60;, отправьте GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param limit Размер страницы (optional, default to 10)
+     * @param offset Смещение страницы (optional, default to 0)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Список завершённых сканирований и статус текущего прогона </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getRegistryGcScansAsync(Integer registryId, Integer limit, Integer offset, final ApiCallback<GcScansListResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getRegistryGcScansValidateBeforeCall(registryId, limit, offset, _callback);
+        Type localVarReturnType = new TypeToken<GcScansListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getRegistryPresets
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -1205,6 +1537,161 @@ public class ContainerRegistryApi {
 
         okhttp3.Call localVarCall = getRegistryRetentionRulesValidateBeforeCall(registryId, _callback);
         Type localVarReturnType = new TypeToken<RetentionRulesListResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for startRegistryGcScan
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Сканирование запущено </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Реестр не в статусе started или сканирование уже выполняется </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка запуска сканирования </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call startRegistryGcScanCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/container-registry/{registry_id}/gc-scans"
+            .replace("{" + "registry_id" + "}", localVarApiClient.escapeString(registryId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "Bearer" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call startRegistryGcScanValidateBeforeCall(Integer registryId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'registryId' is set
+        if (registryId == null) {
+            throw new ApiException("Missing the required parameter 'registryId' when calling startRegistryGcScan(Async)");
+        }
+
+        return startRegistryGcScanCall(registryId, _callback);
+
+    }
+
+    /**
+     * Запуск ручного сканирования реестра
+     * Чтобы асинхронно запустить пробное (&#x60;dry-run&#x60;) сканирование реестра без удаления образов, отправьте POST-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;. Статус завершения можно отслеживать через GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60; по полю &#x60;is_running&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return StartGcScanResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Сканирование запущено </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Реестр не в статусе started или сканирование уже выполняется </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка запуска сканирования </td><td>  -  </td></tr>
+     </table>
+     */
+    public StartGcScanResponse startRegistryGcScan(Integer registryId) throws ApiException {
+        ApiResponse<StartGcScanResponse> localVarResp = startRegistryGcScanWithHttpInfo(registryId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Запуск ручного сканирования реестра
+     * Чтобы асинхронно запустить пробное (&#x60;dry-run&#x60;) сканирование реестра без удаления образов, отправьте POST-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;. Статус завершения можно отслеживать через GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60; по полю &#x60;is_running&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @return ApiResponse&lt;StartGcScanResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Сканирование запущено </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Реестр не в статусе started или сканирование уже выполняется </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка запуска сканирования </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<StartGcScanResponse> startRegistryGcScanWithHttpInfo(Integer registryId) throws ApiException {
+        okhttp3.Call localVarCall = startRegistryGcScanValidateBeforeCall(registryId, null);
+        Type localVarReturnType = new TypeToken<StartGcScanResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Запуск ручного сканирования реестра (asynchronously)
+     * Чтобы асинхронно запустить пробное (&#x60;dry-run&#x60;) сканирование реестра без удаления образов, отправьте POST-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60;. Статус завершения можно отслеживать через GET-запрос на &#x60;/api/v1/container-registry/{registry_id}/gc-scans&#x60; по полю &#x60;is_running&#x60;.
+     * @param registryId ID реестра контейнеров (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> Сканирование запущено </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Некорректный запрос </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Не авторизован </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> Запрещено </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Не найдено </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> Реестр не в статусе started или сканирование уже выполняется </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Слишком много запросов </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Внутренняя ошибка сервера </td><td>  -  </td></tr>
+        <tr><td> 502 </td><td> Ошибка запуска сканирования </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call startRegistryGcScanAsync(Integer registryId, final ApiCallback<StartGcScanResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = startRegistryGcScanValidateBeforeCall(registryId, _callback);
+        Type localVarReturnType = new TypeToken<StartGcScanResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
