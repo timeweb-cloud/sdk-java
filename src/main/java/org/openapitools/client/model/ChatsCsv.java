@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * Выгрузка чатов агента в CSV
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
 public class ChatsCsv {
   public static final String SERIALIZED_NAME_CSV = "csv";
   @SerializedName(SERIALIZED_NAME_CSV)

@@ -53,9 +53,10 @@ import org.openapitools.client.JSON;
 /**
  * Deploy
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
 public class Deploy {
   public static final String SERIALIZED_NAME_APP_ID = "app_id";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_APP_ID)
   private String appId;
 
@@ -86,6 +87,7 @@ public class Deploy {
   public Deploy() {
   }
 
+  @Deprecated
   public Deploy appId(String appId) {
     
     this.appId = appId;
@@ -95,13 +97,16 @@ public class Deploy {
    /**
    * ID приложения.
    * @return appId
+   * @deprecated
   **/
+  @Deprecated
   @javax.annotation.Nonnull
   public String getAppId() {
     return appId;
   }
 
 
+  @Deprecated
   public void setAppId(String appId) {
     this.appId = appId;
   }

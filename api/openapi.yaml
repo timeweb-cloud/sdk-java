@@ -99375,6 +99375,7 @@ components:
         commit_msg: Initial commit
       properties:
         app_id:
+          deprecated: true
           description: ID приложения.
           example: "1"
           type: string

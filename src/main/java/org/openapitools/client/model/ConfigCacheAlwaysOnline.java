@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * Отдавать устаревший контент из кэша, если источник недоступен. &#x60;null&#x60; — отключить.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
 public class ConfigCacheAlwaysOnline {
   /**
    * Gets or Sets staleConditions

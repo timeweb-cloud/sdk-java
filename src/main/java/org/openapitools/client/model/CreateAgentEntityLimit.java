@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * Новый лимит агента. Нужно передать &#x60;limit&#x60; или &#x60;money_limit&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-11T13:00:52.730955Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
 public class CreateAgentEntityLimit {
   /**
    * Период лимита
