@@ -314,6 +314,7 @@ docs/CreateTool.md
 docs/CreateVPC201Response.md
 docs/CreateVpc.md
 docs/CrispIntegration.md
+docs/DailyDeduction.md
 docs/DatabaseAdmin.md
 docs/DatabaseAdminInstancesInner.md
 docs/DatabaseCluster.md
@@ -351,6 +352,10 @@ docs/DedicatedServerPresetCpu.md
 docs/DedicatedServerPresetDisk.md
 docs/DedicatedServerPresetMemory.md
 docs/DedicatedServersApi.md
+docs/DeductionService.md
+docs/DeductionServiceParentResource.md
+docs/DeductionServiceProject.md
+docs/DeductionTopUp.md
 docs/DeleteAgent.md
 docs/DeleteBalancer200Response.md
 docs/DeleteCluster200Response.md
@@ -421,8 +426,10 @@ docs/Frameworks.md
 docs/Free.md
 docs/GcScanOut.md
 docs/GcScansListResponse.md
+docs/GetAccountDeductions200Response.md
+docs/GetAccountDeductions200ResponseMeta.md
+docs/GetAccountDeductions403Response.md
 docs/GetAccountStatus200Response.md
-docs/GetAccountStatus403Response.md
 docs/GetAgentBotMaxBots200Response.md
 docs/GetAgentBotMaxBots200ResponseMeta.md
 docs/GetAgentBotMaxBotsByAgent200Response.md
@@ -1310,6 +1317,7 @@ src/main/java/org/openapitools/client/model/CreateTool.java
 src/main/java/org/openapitools/client/model/CreateVPC201Response.java
 src/main/java/org/openapitools/client/model/CreateVpc.java
 src/main/java/org/openapitools/client/model/CrispIntegration.java
+src/main/java/org/openapitools/client/model/DailyDeduction.java
 src/main/java/org/openapitools/client/model/DatabaseAdmin.java
 src/main/java/org/openapitools/client/model/DatabaseAdminInstancesInner.java
 src/main/java/org/openapitools/client/model/DatabaseCluster.java
@@ -1345,6 +1353,10 @@ src/main/java/org/openapitools/client/model/DedicatedServerPreset.java
 src/main/java/org/openapitools/client/model/DedicatedServerPresetCpu.java
 src/main/java/org/openapitools/client/model/DedicatedServerPresetDisk.java
 src/main/java/org/openapitools/client/model/DedicatedServerPresetMemory.java
+src/main/java/org/openapitools/client/model/DeductionService.java
+src/main/java/org/openapitools/client/model/DeductionServiceParentResource.java
+src/main/java/org/openapitools/client/model/DeductionServiceProject.java
+src/main/java/org/openapitools/client/model/DeductionTopUp.java
 src/main/java/org/openapitools/client/model/DeleteAgent.java
 src/main/java/org/openapitools/client/model/DeleteBalancer200Response.java
 src/main/java/org/openapitools/client/model/DeleteCluster200Response.java
@@ -1412,8 +1424,10 @@ src/main/java/org/openapitools/client/model/Frameworks.java
 src/main/java/org/openapitools/client/model/Free.java
 src/main/java/org/openapitools/client/model/GcScanOut.java
 src/main/java/org/openapitools/client/model/GcScansListResponse.java
+src/main/java/org/openapitools/client/model/GetAccountDeductions200Response.java
+src/main/java/org/openapitools/client/model/GetAccountDeductions200ResponseMeta.java
+src/main/java/org/openapitools/client/model/GetAccountDeductions403Response.java
 src/main/java/org/openapitools/client/model/GetAccountStatus200Response.java
-src/main/java/org/openapitools/client/model/GetAccountStatus403Response.java
 src/main/java/org/openapitools/client/model/GetAgentBotMaxBots200Response.java
 src/main/java/org/openapitools/client/model/GetAgentBotMaxBots200ResponseMeta.java
 src/main/java/org/openapitools/client/model/GetAgentBotMaxBotsByAgent200Response.java
@@ -2260,6 +2274,7 @@ src/test/java/org/openapitools/client/model/CreateToolTest.java
 src/test/java/org/openapitools/client/model/CreateVPC201ResponseTest.java
 src/test/java/org/openapitools/client/model/CreateVpcTest.java
 src/test/java/org/openapitools/client/model/CrispIntegrationTest.java
+src/test/java/org/openapitools/client/model/DailyDeductionTest.java
 src/test/java/org/openapitools/client/model/DatabaseAdminInstancesInnerTest.java
 src/test/java/org/openapitools/client/model/DatabaseAdminTest.java
 src/test/java/org/openapitools/client/model/DatabaseClusterChildServicesInnerTest.java
@@ -2295,6 +2310,10 @@ src/test/java/org/openapitools/client/model/DedicatedServerPresetDiskTest.java
 src/test/java/org/openapitools/client/model/DedicatedServerPresetMemoryTest.java
 src/test/java/org/openapitools/client/model/DedicatedServerPresetTest.java
 src/test/java/org/openapitools/client/model/DedicatedServerTest.java
+src/test/java/org/openapitools/client/model/DeductionServiceParentResourceTest.java
+src/test/java/org/openapitools/client/model/DeductionServiceProjectTest.java
+src/test/java/org/openapitools/client/model/DeductionServiceTest.java
+src/test/java/org/openapitools/client/model/DeductionTopUpTest.java
 src/test/java/org/openapitools/client/model/DeleteAgentTest.java
 src/test/java/org/openapitools/client/model/DeleteBalancer200ResponseTest.java
 src/test/java/org/openapitools/client/model/DeleteCluster200ResponseTest.java
@@ -2362,8 +2381,10 @@ src/test/java/org/openapitools/client/model/FrameworksTest.java
 src/test/java/org/openapitools/client/model/FreeTest.java
 src/test/java/org/openapitools/client/model/GcScanOutTest.java
 src/test/java/org/openapitools/client/model/GcScansListResponseTest.java
+src/test/java/org/openapitools/client/model/GetAccountDeductions200ResponseMetaTest.java
+src/test/java/org/openapitools/client/model/GetAccountDeductions200ResponseTest.java
+src/test/java/org/openapitools/client/model/GetAccountDeductions403ResponseTest.java
 src/test/java/org/openapitools/client/model/GetAccountStatus200ResponseTest.java
-src/test/java/org/openapitools/client/model/GetAccountStatus403ResponseTest.java
 src/test/java/org/openapitools/client/model/GetAgentBotMaxBots200ResponseMetaTest.java
 src/test/java/org/openapitools/client/model/GetAgentBotMaxBots200ResponseTest.java
 src/test/java/org/openapitools/client/model/GetAgentBotMaxBotsByAgent200ResponseMetaTest.java

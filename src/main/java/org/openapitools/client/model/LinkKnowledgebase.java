@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * Параметры привязки базы знаний к агенту
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class LinkKnowledgebase {
   public static final String SERIALIZED_NAME_RETRIEVAL_MODE = "retrievalMode";
   @SerializedName(SERIALIZED_NAME_RETRIEVAL_MODE)

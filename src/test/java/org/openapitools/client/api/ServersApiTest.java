@@ -26,7 +26,7 @@ import org.openapitools.client.model.CreateServerDiskBackupRequest;
 import org.openapitools.client.model.CreateServerDiskRequest;
 import org.openapitools.client.model.DeleteServer200Response;
 import org.openapitools.client.model.DeleteServerIPRequest;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetConfigurators200Response;
 import org.openapitools.client.model.GetDatabaseAutoBackupsSettings200Response;
 import org.openapitools.client.model.GetFinances400Response;

@@ -1113,6 +1113,178 @@ paths:
           \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
           \t}\n}\n"
       x-accepts: application/json
+  /api/v1/account/charges:
+    get:
+      description: |-
+        Возвращает списания и пополнения баланса аккаунта по дням. Для запроса нужен доступ к разделу «Финансы».
+
+        **История доступна с 1 мая 2026 года.** Если `date_from` раньше этой даты, API вернёт данные с 1 мая. Если `date_to` тоже раньше этой даты, массив `deductions` будет пустым.
+
+        Обе даты входят в период. Границы дня определяются по московскому времени (UTC+3). Чтобы получить данные за один день, укажите одинаковые даты. Если `date_to` в будущем, период заканчивается текущим днём.
+
+        API возвращает только дни со списаниями или пополнениями. Пагинации нет. При ошибке `too_many_charges` сократите период запроса.
+      operationId: getAccountDeductions
+      parameters:
+      - description: Начало периода в формате `YYYY-MM-DD`.
+        explode: true
+        in: query
+        name: date_from
+        required: true
+        schema:
+          example: 2026-05-01
+          format: date
+          type: string
+        style: form
+      - description: Конец периода в формате `YYYY-MM-DD`. Дата должна быть не раньше
+          `date_from`.
+        explode: true
+        in: query
+        name: date_to
+        required: true
+        schema:
+          example: 2026-05-31
+          format: date
+          type: string
+        style: form
+      - description: "Группировка списаний внутри дня. `service_type` объединяет с\
+          писания по типу услуги, проекту и типу списания. `resource` дополнительн\
+          о разделяет их по ресурсам. Если ресурс за день сменил проект, списания\
+          \ по каждому проекту возвращаются отдельно."
+        explode: true
+        in: query
+        name: grouping
+        required: false
+        schema:
+          default: service_type
+          enum:
+          - service_type
+          - resource
+          example: resource
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getAccountDeductions_200_response'
+          description: Списания и пополнения по дням. Все денежные суммы передаются
+            в виде десятичных строк.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_400_response'
+          description: Некорректный запрос
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_401_response'
+          description: Не авторизован
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
+          description: Запрещено
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_429_response'
+          description: Слишком много запросов
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getFinances_500_response'
+          description: Внутренняя ошибка сервера
+      summary: Получение истории списаний
+      tags:
+      - Payments
+      x-codeSamples:
+      - lang: cURL
+        label: cURL
+        source: |-
+          curl -X GET \
+            -H "Authorization: Bearer $TIMEWEB_CLOUD_TOKEN" \
+            "https://api.timeweb.cloud/api/v1/account/charges?date_from=2026-05-01&date_to=2026-05-31&grouping=resource"
+      - lang: JavaScript
+        source: |
+          fetch('https://api.timeweb.cloud/api/v1/account/charges?date_from=2026-05-01&date_to=2026-05-31&grouping=resource', {
+              headers: {
+                  'Authorization': `Bearer ${TIMEWEB_CLOUD_TOKEN}`
+              }
+          });
+      - lang: Node
+        source: |
+          const axios = require('axios');
+
+          const response = await axios.get('https://api.timeweb.cloud/api/v1/account/charges', {
+              params: {
+                  'date_from': '2026-05-01',
+                  'date_to': '2026-05-31',
+                  'grouping': 'resource'
+              },
+              headers: {
+                  'Authorization': 'Bearer ' + process.env['TIMEWEB_CLOUD_TOKEN']
+              }
+          });
+      - lang: Python
+        source: |
+          import os
+          import requests
+
+          headers = {
+              'Authorization': 'Bearer ' + os.getenv('TIMEWEB_CLOUD_TOKEN', ''),
+          }
+
+          params = {
+              'date_from': '2026-05-01',
+              'date_to': '2026-05-31',
+              'grouping': 'resource',
+          }
+
+          response = requests.get('https://api.timeweb.cloud/api/v1/account/charges', params=params, headers=headers)
+      - lang: PHP
+        source: |
+          <?php
+          $ch = curl_init();
+          curl_setopt($ch, CURLOPT_URL, 'https://api.timeweb.cloud/api/v1/account/charges?date_from=2026-05-01&date_to=2026-05-31&grouping=resource');
+          curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+          curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+          curl_setopt($ch, CURLOPT_HTTPHEADER, [
+              'Authorization: Bearer ' . getenv('TIMEWEB_CLOUD_TOKEN') ?? '',
+          ]);
+
+          $response = curl_exec($ch);
+
+          curl_close($ch);
+      - lang: Go
+        source: "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net/http\"\
+          \n\t\"os\"\n)\n\nfunc main() {\n\tclient := &http.Client{}\n\treq, err :=\
+          \ http.NewRequest(\"GET\", \"https://api.timeweb.cloud/api/v1/account/charges?date_from=2026-05-01&date_to=2026-05-31&grouping=resource\"\
+          , nil)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\treq.Header.Set(\"\
+          Authorization\", \"Bearer \" + os.Getenv(\"TIMEWEB_CLOUD_TOKEN\"))\n\tresp,\
+          \ err := client.Do(req)\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\t\
+          defer resp.Body.Close()\n\tbodyText, err := io.ReadAll(resp.Body)\n\tif\
+          \ err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Printf(\"%s\\n\", bodyText)\n\
+          }\n"
+      - lang: Java
+        source: "import java.io.IOException;\nimport java.io.InputStream;\nimport\
+          \ java.lang.System;\nimport java.net.HttpURLConnection;\nimport java.net.URL;\n\
+          import java.util.Scanner;\n\nclass Main {\n\n\tpublic static void main(String[]\
+          \ args) throws IOException {\n\t\tURL url = new URL(\"https://api.timeweb.cloud/api/v1/account/charges?date_from=2026-05-01&date_to=2026-05-31&grouping=resource\"\
+          );\n\t\tHttpURLConnection httpConn = (HttpURLConnection) url.openConnection();\n\
+          \t\thttpConn.setRequestMethod(\"GET\");\n\n\t\thttpConn.setRequestProperty(\"\
+          Authorization\", \"Bearer \" + System.getenv(\"TIMEWEB_CLOUD_TOKEN\"));\n\
+          \n\t\tInputStream responseStream = httpConn.getResponseCode() / 100 == 2\n\
+          \t\t\t\t? httpConn.getInputStream()\n\t\t\t\t: httpConn.getErrorStream();\n\
+          \t\tScanner s = new Scanner(responseStream).useDelimiter(\"\\\\A\");\n\t\
+          \tString response = s.hasNext() ? s.next() : \"\";\n\t\tSystem.out.println(response);\n\
+          \t}\n}\n"
+      x-accepts: application/json
   /api/v1/account/status:
     get:
       description: "Чтобы получить статус аккаунта, отправьте GET-запрос на `/api/v1/account/status`."
@@ -1140,7 +1312,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -1261,7 +1433,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -1388,7 +1560,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -5503,7 +5675,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -5638,7 +5810,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -5806,7 +5978,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -5943,7 +6115,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6085,7 +6257,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6239,7 +6411,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6377,7 +6549,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6515,7 +6687,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6658,7 +6830,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6800,7 +6972,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -6947,7 +7119,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7098,7 +7270,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7234,7 +7406,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7383,7 +7555,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7520,7 +7692,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7705,7 +7877,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7842,7 +8014,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -7986,7 +8158,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8162,7 +8334,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8304,7 +8476,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8506,7 +8678,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8651,7 +8823,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8801,7 +8973,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -8986,7 +9158,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9131,7 +9303,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9306,7 +9478,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9450,7 +9622,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9604,7 +9776,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9772,7 +9944,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -9904,7 +10076,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10041,7 +10213,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10191,7 +10363,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10402,7 +10574,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10545,7 +10717,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10721,7 +10893,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -10872,7 +11044,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11030,7 +11202,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11206,7 +11378,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11370,7 +11542,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11511,7 +11683,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11687,7 +11859,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -11863,7 +12035,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12018,7 +12190,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12195,7 +12367,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12344,7 +12516,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12524,7 +12696,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12681,7 +12853,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -12837,7 +13009,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13019,7 +13191,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13171,7 +13343,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13364,7 +13536,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13512,7 +13684,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13642,7 +13814,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13777,7 +13949,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -13975,7 +14147,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -14114,7 +14286,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -14257,7 +14429,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -14429,7 +14601,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -14568,7 +14740,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15089,7 +15261,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15244,7 +15416,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15404,7 +15576,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15575,7 +15747,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15733,7 +15905,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -15884,7 +16056,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16060,7 +16232,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16217,7 +16389,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16368,7 +16540,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16597,7 +16769,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16786,7 +16958,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -16983,7 +17155,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -17127,7 +17299,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -17383,7 +17555,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -18729,7 +18901,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -18881,7 +19053,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -19039,7 +19211,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -19725,7 +19897,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -20123,7 +20295,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -20952,7 +21124,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -21126,7 +21298,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -21306,7 +21478,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -21524,7 +21696,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -21684,7 +21856,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -21850,7 +22022,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -22057,7 +22229,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -22242,7 +22414,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -22417,7 +22589,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -22630,7 +22802,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -22824,7 +22996,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23002,7 +23174,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23158,7 +23330,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23360,7 +23532,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23521,7 +23693,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23671,7 +23843,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -23823,7 +23995,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -24005,7 +24177,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -24153,7 +24325,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -24436,7 +24608,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -24571,7 +24743,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -24794,7 +24966,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -24938,7 +25110,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -25088,7 +25260,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -25284,7 +25456,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -25457,7 +25629,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -25597,7 +25769,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -25736,7 +25908,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -26141,7 +26313,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -26281,7 +26453,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -26443,7 +26615,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -26618,7 +26790,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -26759,7 +26931,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -26889,7 +27061,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -27013,7 +27185,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -27137,7 +27309,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -27278,7 +27450,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -27451,7 +27623,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -27625,7 +27797,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -27799,7 +27971,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -27948,7 +28120,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28129,7 +28301,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28332,7 +28504,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28477,7 +28649,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28626,7 +28798,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28804,7 +28976,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -28958,7 +29130,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29117,7 +29289,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29299,7 +29471,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29454,7 +29626,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29643,7 +29815,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29798,7 +29970,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -29981,7 +30153,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -30148,7 +30320,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -30311,7 +30483,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -30498,7 +30670,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -30706,7 +30878,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -31282,7 +31454,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -31426,7 +31598,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -31570,7 +31742,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -31828,7 +32000,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -31982,7 +32154,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32120,7 +32292,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32263,7 +32435,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32428,7 +32600,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32574,7 +32746,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32739,7 +32911,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -32885,7 +33057,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33050,7 +33222,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33196,7 +33368,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33361,7 +33533,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33507,7 +33679,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33672,7 +33844,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33818,7 +33990,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -33983,7 +34155,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -34129,7 +34301,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -34294,7 +34466,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35135,7 +35307,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35296,7 +35468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35428,7 +35600,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35622,7 +35794,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35760,7 +35932,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -35903,7 +36075,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36059,7 +36231,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36187,7 +36359,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36332,7 +36504,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36497,7 +36669,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36627,7 +36799,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36821,7 +36993,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -36989,7 +37161,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -37133,7 +37305,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -37296,7 +37468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -38633,7 +38805,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -38770,7 +38942,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -38951,7 +39123,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -39139,7 +39311,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -39523,7 +39695,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -39681,7 +39853,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -39824,7 +39996,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -39996,7 +40168,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -40151,7 +40323,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -40295,7 +40467,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -40461,7 +40633,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -40612,7 +40784,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -40764,7 +40936,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -45684,7 +45856,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -45817,7 +45989,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -45985,7 +46157,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46128,7 +46300,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46292,7 +46464,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46426,7 +46598,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46566,7 +46738,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46693,7 +46865,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -46827,7 +46999,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -47001,7 +47173,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47139,7 +47311,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47282,7 +47454,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47447,7 +47619,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47625,7 +47797,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47753,7 +47925,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -47886,7 +48058,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -48049,7 +48221,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -48188,7 +48360,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -48331,7 +48503,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -48505,7 +48677,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -48645,7 +48817,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -48780,7 +48952,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -48985,7 +49157,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -49227,7 +49399,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -49363,7 +49535,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -49614,7 +49786,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -49749,7 +49921,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -50131,7 +50303,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -50271,7 +50443,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -50425,7 +50597,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -50559,7 +50731,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -50692,7 +50864,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -50885,7 +51057,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51021,7 +51193,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51164,7 +51336,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51325,7 +51497,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51470,7 +51642,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -51655,7 +51827,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51805,7 +51977,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -51947,7 +52119,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -52120,7 +52292,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -52256,7 +52428,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -52392,7 +52564,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -52520,7 +52692,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -52653,7 +52825,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -52816,7 +52988,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -52958,7 +53130,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53104,7 +53276,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53279,7 +53451,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53420,7 +53592,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53552,7 +53724,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53679,7 +53851,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -53811,7 +53983,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -53943,7 +54115,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -54146,7 +54318,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -54339,7 +54511,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -54476,7 +54648,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -54621,7 +54793,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -54763,7 +54935,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -54916,7 +55088,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -55096,7 +55268,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -55296,7 +55468,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -55449,7 +55621,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -55712,7 +55884,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -55929,7 +56101,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -56144,7 +56316,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -56308,7 +56480,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -56465,7 +56637,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -56650,7 +56822,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -56853,7 +57025,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -57007,7 +57179,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -57168,7 +57340,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -57335,7 +57507,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -57470,7 +57642,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -57603,7 +57775,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -57802,7 +57974,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -57949,7 +58121,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -58088,7 +58260,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -58263,7 +58435,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -58404,7 +58576,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -58550,7 +58722,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -58725,7 +58897,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -58906,7 +59078,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59061,7 +59233,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59241,7 +59413,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59418,7 +59590,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59604,7 +59776,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59813,7 +59985,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -59972,7 +60144,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -60171,7 +60343,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -60353,7 +60525,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -60493,7 +60665,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -60620,7 +60792,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -60748,7 +60920,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -60883,7 +61055,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61011,7 +61183,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61138,7 +61310,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61265,7 +61437,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61400,7 +61572,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61525,7 +61697,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61659,7 +61831,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -61850,7 +62022,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -62024,7 +62196,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -62165,7 +62337,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -62311,7 +62483,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -62481,7 +62653,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -62617,7 +62789,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -62754,7 +62926,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -62912,7 +63084,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -63053,7 +63225,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -63195,7 +63367,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -63382,7 +63554,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -63535,7 +63707,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -63709,7 +63881,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -63841,7 +64013,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -64045,7 +64217,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64186,7 +64358,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64334,7 +64506,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64530,7 +64702,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64680,7 +64852,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64831,7 +65003,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -64982,7 +65154,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -65130,7 +65302,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -65282,7 +65454,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -65418,7 +65590,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -65553,7 +65725,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -65705,7 +65877,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -65852,7 +66024,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66054,7 +66226,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66235,7 +66407,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66387,7 +66559,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66544,7 +66716,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66725,7 +66897,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -66861,7 +67033,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -67000,7 +67172,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -67171,7 +67343,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -67315,7 +67487,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -67470,7 +67642,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -67659,7 +67831,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -67790,7 +67962,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -67929,7 +68101,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "409":
           content:
@@ -68100,7 +68272,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -68244,7 +68416,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -68399,7 +68571,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -68575,7 +68747,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -68712,7 +68884,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -68855,7 +69027,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -69007,7 +69179,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -69177,7 +69349,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -69320,7 +69492,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -69477,7 +69649,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -69655,7 +69827,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -69787,7 +69959,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -69958,7 +70130,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -70110,7 +70282,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -70291,7 +70463,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -70499,7 +70671,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -70712,7 +70884,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -70909,7 +71081,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71083,7 +71255,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71234,7 +71406,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71433,7 +71605,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71653,7 +71825,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71807,7 +71979,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -71966,7 +72138,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -77675,7 +77847,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -77800,7 +77972,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "429":
           content:
@@ -77946,7 +78118,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78142,7 +78314,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78283,7 +78455,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78429,7 +78601,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78622,7 +78794,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78781,7 +78953,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -78944,7 +79116,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -79114,7 +79286,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -79278,7 +79450,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -79448,7 +79620,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -79662,7 +79834,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -79820,7 +79992,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80015,7 +80187,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80206,7 +80378,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80379,7 +80551,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80535,7 +80707,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80708,7 +80880,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -80913,7 +81085,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -81090,7 +81262,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -81521,7 +81693,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -81658,7 +81830,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -81858,7 +82030,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -81997,7 +82169,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82145,7 +82317,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82362,7 +82534,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82503,7 +82675,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82655,7 +82827,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82809,7 +82981,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -82991,7 +83163,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83196,7 +83368,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83328,7 +83500,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83469,7 +83641,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83632,7 +83804,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83778,7 +83950,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -83911,7 +84083,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -84100,7 +84272,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -84279,7 +84451,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -84414,7 +84586,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -84556,7 +84728,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/getAccountStatus_403_response'
+                $ref: '#/components/schemas/getAccountDeductions_403_response'
           description: Запрещено
         "404":
           content:
@@ -85711,6 +85883,18 @@ components:
       $ref: '#/components/responses/too-many-requests'
     "500":
       $ref: '#/components/responses/internal-server-error'
+    bad-request:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/getFinances_400_response'
+      description: Некорректный запрос
+    forbidden:
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/getAccountDeductions_403_response'
+      description: Запрещено
     conflict:
       content:
         application/json:
@@ -85735,24 +85919,12 @@ components:
           schema:
             $ref: '#/components/schemas/getFinances_500_response'
       description: Внутренняя ошибка сервера
-    bad-request:
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/getFinances_400_response'
-      description: Некорректный запрос
     not-found:
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/getImage_404_response'
       description: Не найдено
-    forbidden:
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/getAccountStatus_403_response'
-      description: Запрещено
     unprocessable-entity:
       content:
         application/json:
@@ -86027,6 +86199,186 @@ components:
       - total_cost
       - type
       type: object
+    deduction-service:
+      description: Списания за услугу или ресурс в течение дня.
+      example:
+        service_type: s3_usage
+        payment_type: periodical
+        amount: "2.125"
+        service_id: "4192619"
+        parent_resource:
+          name: media
+          id: "4192619"
+          type: storage
+        name: media
+        project:
+          deleted: false
+          name: Сайт
+          inferred: false
+          id: 3183
+      properties:
+        service_type:
+          description: "Тип услуги. Например, `server` — облачный сервер, `ip` — п\
+            убличный IP-адрес, `s3_usage` — исходящий трафик хранилища S3."
+          example: s3_usage
+          type: string
+        service_id:
+          description: "Идентификатор ресурса. Возвращается только при `grouping=resource`.\
+            \ Для разовых списаний и ресурсов, которые не удалось определить, возв\
+            ращается `null`."
+          example: "4192619"
+          nullable: true
+          type: string
+        name:
+          description: "Название ресурса. Возвращается при `grouping=resource`, ес\
+            ли название известно."
+          example: media
+          type: string
+        parent_resource:
+          $ref: '#/components/schemas/deduction_service_parent_resource'
+        project:
+          $ref: '#/components/schemas/deduction_service_project'
+        payment_type:
+          description: "Тип списания. `periodical` — почасовое, `once` — разовое."
+          enum:
+          - periodical
+          - once
+          example: periodical
+          type: string
+        amount:
+          description: Сумма списаний за день для этой группы.
+          example: "2.125"
+          type: string
+      required:
+      - amount
+      - payment_type
+      - project
+      - service_type
+      type: object
+    deduction-top-up:
+      description: Пополнение баланса аккаунта.
+      example:
+        amount: "1000"
+        created_at: 2026-05-01 10:15:30.000
+        invoice_id: "33613561"
+        payment_method: card
+      properties:
+        created_at:
+          description: Дата и время пополнения по московскому времени в формате `YYYY-MM-DD
+            HH:mm:ss.SSS`.
+          example: 2026-05-01 10:15:30.000
+          type: string
+        amount:
+          description: Сумма пополнения.
+          example: "1000"
+          type: string
+        payment_method:
+          description: Способ пополнения баланса.
+          enum:
+          - payment
+          - card
+          - fast_payment
+          - bank_app
+          - e_wallet
+          - google_pay
+          - apple_pay
+          - bank_transfer
+          - bank_receipt
+          - cash
+          - bonus
+          - partner
+          - internal
+          - deferred
+          - other
+          example: card
+          type: string
+        invoice_id:
+          description: "Идентификатор счёта или `null`, если счёта нет."
+          example: "33613561"
+          nullable: true
+          type: string
+      required:
+      - amount
+      - created_at
+      - invoice_id
+      - payment_method
+      type: object
+    daily-deduction:
+      description: Операции по балансу аккаунта за один день.
+      example:
+        date: 2026-05-01T00:00:00.000+00:00
+        amount: "2.125"
+        top_ups:
+        - amount: "1000"
+          created_at: 2026-05-01 10:15:30.000
+          invoice_id: "33613561"
+          payment_method: card
+        - amount: "1000"
+          created_at: 2026-05-01 10:15:30.000
+          invoice_id: "33613561"
+          payment_method: card
+        services:
+        - service_type: s3_usage
+          payment_type: periodical
+          amount: "2.125"
+          service_id: "4192619"
+          parent_resource:
+            name: media
+            id: "4192619"
+            type: storage
+          name: media
+          project:
+            deleted: false
+            name: Сайт
+            inferred: false
+            id: 3183
+        - service_type: s3_usage
+          payment_type: periodical
+          amount: "2.125"
+          service_id: "4192619"
+          parent_resource:
+            name: media
+            id: "4192619"
+            type: storage
+          name: media
+          project:
+            deleted: false
+            name: Сайт
+            inferred: false
+            id: 3183
+      properties:
+        date:
+          description: Дата операций по московскому времени.
+          example: 2026-05-01
+          format: date
+          type: string
+        amount:
+          description: Общая сумма списаний за день. Пополнения в неё не входят.
+          example: "2.125"
+          type: string
+        services:
+          description: "Списания за день по убыванию суммы. Если за день были толь\
+            ко пополнения, массив пуст."
+          items:
+            $ref: '#/components/schemas/deduction-service'
+          type: array
+        top_ups:
+          description: "Пополнения баланса за день, начиная с последнего."
+          items:
+            $ref: '#/components/schemas/deduction-top-up'
+          type: array
+      required:
+      - amount
+      - date
+      - services
+      - top_ups
+      type: object
+    response-id_response_id:
+      description: "ID запроса, который можно указывать при обращении в службу тех\
+        нической поддержки, чтобы помочь определить проблему."
+      example: 15095f25-aac3-4d60-a788-96cb5136f186
+      format: uuid
+      type: string
     status:
       description: Статус аккаунта
       example:
@@ -89781,12 +90133,6 @@ components:
           $ref: '#/components/schemas/database-extensions'
         config_parameters:
           $ref: '#/components/schemas/update-kafka-config-parameters'
-    response-id_response_id:
-      description: "ID запроса, который можно указывать при обращении в службу тех\
-        нической поддержки, чтобы помочь определить проблему."
-      example: 15095f25-aac3-4d60-a788-96cb5136f186
-      format: uuid
-      type: string
     database-type:
       description: Тип кластера базы данных
       example:
@@ -107886,25 +108232,115 @@ components:
       - meta
       - services_costs
       type: object
-    getAccountStatus_200_response:
+    getAccountDeductions_200_response_meta:
       example:
-        status:
-          is_blocked: false
-          is_permanent_blocked: false
-          is_send_bill_letters: false
-          company_info:
-            name: Пример
-            id: 0
-          login: ab123456
-          last_password_changed_at: 2021-02-25T11:04:15Z
-          ym_client_id: ym_client_id
+        total: 1
       properties:
-        status:
-          $ref: '#/components/schemas/status'
+        total:
+          description: Количество дней в массиве `deductions`.
+          example: 1
+          type: integer
       required:
-      - status
+      - total
       type: object
-    getAccountStatus_403_response:
+    getAccountDeductions_200_response:
+      example:
+        meta:
+          total: 1
+        deductions:
+        - date: 2026-05-01T00:00:00.000+00:00
+          amount: "2.125"
+          top_ups:
+          - amount: "1000"
+            created_at: 2026-05-01 10:15:30.000
+            invoice_id: "33613561"
+            payment_method: card
+          - amount: "1000"
+            created_at: 2026-05-01 10:15:30.000
+            invoice_id: "33613561"
+            payment_method: card
+          services:
+          - service_type: s3_usage
+            payment_type: periodical
+            amount: "2.125"
+            service_id: "4192619"
+            parent_resource:
+              name: media
+              id: "4192619"
+              type: storage
+            name: media
+            project:
+              deleted: false
+              name: Сайт
+              inferred: false
+              id: 3183
+          - service_type: s3_usage
+            payment_type: periodical
+            amount: "2.125"
+            service_id: "4192619"
+            parent_resource:
+              name: media
+              id: "4192619"
+              type: storage
+            name: media
+            project:
+              deleted: false
+              name: Сайт
+              inferred: false
+              id: 3183
+        - date: 2026-05-01T00:00:00.000+00:00
+          amount: "2.125"
+          top_ups:
+          - amount: "1000"
+            created_at: 2026-05-01 10:15:30.000
+            invoice_id: "33613561"
+            payment_method: card
+          - amount: "1000"
+            created_at: 2026-05-01 10:15:30.000
+            invoice_id: "33613561"
+            payment_method: card
+          services:
+          - service_type: s3_usage
+            payment_type: periodical
+            amount: "2.125"
+            service_id: "4192619"
+            parent_resource:
+              name: media
+              id: "4192619"
+              type: storage
+            name: media
+            project:
+              deleted: false
+              name: Сайт
+              inferred: false
+              id: 3183
+          - service_type: s3_usage
+            payment_type: periodical
+            amount: "2.125"
+            service_id: "4192619"
+            parent_resource:
+              name: media
+              id: "4192619"
+              type: storage
+            name: media
+            project:
+              deleted: false
+              name: Сайт
+              inferred: false
+              id: 3183
+      properties:
+        deductions:
+          description: Дни с операциями в порядке убывания даты.
+          items:
+            $ref: '#/components/schemas/daily-deduction'
+          type: array
+        meta:
+          $ref: '#/components/schemas/getAccountDeductions_200_response_meta'
+      required:
+      - deductions
+      - meta
+      type: object
+    getAccountDeductions_403_response:
       properties:
         status_code:
           description: "Короткий идентификатор, соответствующий возвращаемому коду\
@@ -107931,6 +108367,24 @@ components:
       - error_code
       - response_id
       - status_code
+      type: object
+    getAccountStatus_200_response:
+      example:
+        status:
+          is_blocked: false
+          is_permanent_blocked: false
+          is_send_bill_letters: false
+          company_info:
+            name: Пример
+            id: 0
+          login: ab123456
+          last_password_changed_at: 2021-02-25T11:04:15Z
+          ym_client_id: ym_client_id
+      properties:
+        status:
+          $ref: '#/components/schemas/status'
+      required:
+      - status
       type: object
     getNotificationSettings_200_response:
       example:
@@ -118575,6 +119029,63 @@ components:
           description: Объем дискового пространства в ГБ
           example: 100
           type: number
+      type: object
+    deduction_service_parent_resource:
+      description: "Родительский ресурс зависимой услуги. Возвращается только при\
+        \ `grouping=resource`, если связь удалось определить."
+      example:
+        name: media
+        id: "4192619"
+        type: storage
+      properties:
+        type:
+          description: Тип родительского ресурса.
+          example: storage
+          type: string
+        id:
+          description: Идентификатор родительского ресурса.
+          example: "4192619"
+          type: string
+        name:
+          description: "Название родительского ресурса, если оно известно."
+          example: media
+          type: string
+      required:
+      - id
+      - type
+      type: object
+    deduction_service_project:
+      description: "Проект, к которому относится списание. Для разовых списаний и\
+        \ списаний без определённого проекта возвращается `null`."
+      example:
+        deleted: false
+        name: Сайт
+        inferred: false
+        id: 3183
+      nullable: true
+      properties:
+        id:
+          description: Идентификатор проекта.
+          example: 3183
+          type: integer
+        name:
+          description: Название проекта.
+          example: Сайт
+          type: string
+        deleted:
+          description: Удалён ли проект.
+          example: false
+          type: boolean
+        inferred:
+          description: "Если `true`, история привязки на момент списания недоступн\
+            а и проект определён по текущей привязке ресурса."
+          example: false
+          type: boolean
+      required:
+      - deleted
+      - id
+      - inferred
+      - name
       type: object
     status_company_info:
       description: Информация о компании.

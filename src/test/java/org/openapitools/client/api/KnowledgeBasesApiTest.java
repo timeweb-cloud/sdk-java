@@ -19,7 +19,7 @@ import org.openapitools.client.model.CreateKnowledgebase;
 import org.openapitools.client.model.CreateKnowledgebase201Response;
 import org.openapitools.client.model.CreateKnowledgebaseDocument201Response;
 import java.io.File;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;

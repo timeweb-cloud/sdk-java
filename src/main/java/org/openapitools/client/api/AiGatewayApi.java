@@ -31,7 +31,7 @@ import org.openapitools.client.model.CreateAiKey;
 import org.openapitools.client.model.CreateAiKey201Response;
 import org.openapitools.client.model.CreateAiKeyLimit;
 import org.openapitools.client.model.CreateAiKeyLimit201Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAiKeyCallsStatistic200Response;
 import org.openapitools.client.model.GetAiKeyLimits200Response;
 import org.openapitools.client.model.GetAiKeyModelsStatistic200Response;

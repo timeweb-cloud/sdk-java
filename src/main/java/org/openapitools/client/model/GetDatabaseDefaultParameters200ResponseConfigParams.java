@@ -60,7 +60,7 @@ import com.google.gson.JsonParseException;
 
 import org.openapitools.client.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class GetDatabaseDefaultParameters200ResponseConfigParams extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(GetDatabaseDefaultParameters200ResponseConfigParams.class.getName());
 

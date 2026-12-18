@@ -23,7 +23,7 @@ import org.openapitools.client.model.ClusterResponse;
 import org.openapitools.client.model.ClusterVersionEdit;
 import org.openapitools.client.model.ClustersResponse;
 import org.openapitools.client.model.DeleteCluster200Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;

@@ -30,7 +30,7 @@ import java.io.IOException;
 import org.openapitools.client.model.AddKeyToServerRequest;
 import org.openapitools.client.model.CreateKey201Response;
 import org.openapitools.client.model.CreateKeyRequest;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;

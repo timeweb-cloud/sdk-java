@@ -33,7 +33,7 @@ import org.openapitools.client.model.AddStorageSubdomainsRequest;
 import org.openapitools.client.model.CreateStorage201Response;
 import org.openapitools.client.model.CreateStorageRequest;
 import org.openapitools.client.model.DeleteStorage200Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;

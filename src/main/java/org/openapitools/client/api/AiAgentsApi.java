@@ -36,7 +36,7 @@ import org.openapitools.client.model.CreateAgentEntityLimit201Response;
 import org.openapitools.client.model.CreateAgentV2;
 import org.openapitools.client.model.DeleteAgent;
 import org.openapitools.client.model.ExportAgentChatsCsv200Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentChatList200Response;
 import org.openapitools.client.model.GetAgentChatMessages200Response;
 import org.openapitools.client.model.GetAgentEntityLimits200Response;

@@ -13,61 +13,333 @@
 
 package org.openapitools.client.model;
 
+import java.util.Objects;
+import java.util.Arrays;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.util.UUID;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import org.openapitools.client.model.DeductionService;
+import org.openapitools.client.model.DeductionTopUp;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonDeserializationContext;
+import com.google.gson.JsonDeserializer;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.TypeAdapterFactory;
+import com.google.gson.reflect.TypeToken;
+import com.google.gson.TypeAdapter;
+import com.google.gson.stream.JsonReader;
+import com.google.gson.stream.JsonWriter;
+import java.io.IOException;
+
+import java.lang.reflect.Type;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+
+import org.openapitools.client.JSON;
 
 /**
- * Model tests for GetAccountStatus403Response
+ * Операции по балансу аккаунта за один день.
  */
-public class GetAccountStatus403ResponseTest {
-    private final GetAccountStatus403Response model = new GetAccountStatus403Response();
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
+public class DailyDeduction {
+  public static final String SERIALIZED_NAME_DATE = "date";
+  @SerializedName(SERIALIZED_NAME_DATE)
+  private LocalDate date;
 
-    /**
-     * Model tests for GetAccountStatus403Response
-     */
-    @Test
-    public void testGetAccountStatus403Response() {
-        // TODO: test GetAccountStatus403Response
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  private String amount;
+
+  public static final String SERIALIZED_NAME_SERVICES = "services";
+  @SerializedName(SERIALIZED_NAME_SERVICES)
+  private List<DeductionService> services = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TOP_UPS = "top_ups";
+  @SerializedName(SERIALIZED_NAME_TOP_UPS)
+  private List<DeductionTopUp> topUps = new ArrayList<>();
+
+  public DailyDeduction() {
+  }
+
+  public DailyDeduction date(LocalDate date) {
+    
+    this.date = date;
+    return this;
+  }
+
+   /**
+   * Дата операций по московскому времени.
+   * @return date
+  **/
+  @javax.annotation.Nonnull
+  public LocalDate getDate() {
+    return date;
+  }
+
+
+  public void setDate(LocalDate date) {
+    this.date = date;
+  }
+
+
+  public DailyDeduction amount(String amount) {
+    
+    this.amount = amount;
+    return this;
+  }
+
+   /**
+   * Общая сумма списаний за день. Пополнения в неё не входят.
+   * @return amount
+  **/
+  @javax.annotation.Nonnull
+  public String getAmount() {
+    return amount;
+  }
+
+
+  public void setAmount(String amount) {
+    this.amount = amount;
+  }
+
+
+  public DailyDeduction services(List<DeductionService> services) {
+    
+    this.services = services;
+    return this;
+  }
+
+  public DailyDeduction addServicesItem(DeductionService servicesItem) {
+    if (this.services == null) {
+      this.services = new ArrayList<>();
     }
+    this.services.add(servicesItem);
+    return this;
+  }
 
-    /**
-     * Test the property 'statusCode'
-     */
-    @Test
-    public void statusCodeTest() {
-        // TODO: test statusCode
+   /**
+   * Списания за день по убыванию суммы. Если за день были только пополнения, массив пуст.
+   * @return services
+  **/
+  @javax.annotation.Nonnull
+  public List<DeductionService> getServices() {
+    return services;
+  }
+
+
+  public void setServices(List<DeductionService> services) {
+    this.services = services;
+  }
+
+
+  public DailyDeduction topUps(List<DeductionTopUp> topUps) {
+    
+    this.topUps = topUps;
+    return this;
+  }
+
+  public DailyDeduction addTopUpsItem(DeductionTopUp topUpsItem) {
+    if (this.topUps == null) {
+      this.topUps = new ArrayList<>();
     }
+    this.topUps.add(topUpsItem);
+    return this;
+  }
 
-    /**
-     * Test the property 'message'
-     */
-    @Test
-    public void messageTest() {
-        // TODO: test message
+   /**
+   * Пополнения баланса за день, начиная с последнего.
+   * @return topUps
+  **/
+  @javax.annotation.Nonnull
+  public List<DeductionTopUp> getTopUps() {
+    return topUps;
+  }
+
+
+  public void setTopUps(List<DeductionTopUp> topUps) {
+    this.topUps = topUps;
+  }
+
+
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
     }
-
-    /**
-     * Test the property 'errorCode'
-     */
-    @Test
-    public void errorCodeTest() {
-        // TODO: test errorCode
+    if (o == null || getClass() != o.getClass()) {
+      return false;
     }
+    DailyDeduction dailyDeduction = (DailyDeduction) o;
+    return Objects.equals(this.date, dailyDeduction.date) &&
+        Objects.equals(this.amount, dailyDeduction.amount) &&
+        Objects.equals(this.services, dailyDeduction.services) &&
+        Objects.equals(this.topUps, dailyDeduction.topUps);
+  }
 
-    /**
-     * Test the property 'responseId'
-     */
-    @Test
-    public void responseIdTest() {
-        // TODO: test responseId
+  @Override
+  public int hashCode() {
+    return Objects.hash(date, amount, services, topUps);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class DailyDeduction {\n");
+    sb.append("    date: ").append(toIndentedString(date)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("    services: ").append(toIndentedString(services)).append("\n");
+    sb.append("    topUps: ").append(toIndentedString(topUps)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
+
+  /**
+   * Convert the given object to string with each line indented by 4 spaces
+   * (except the first line).
+   */
+  private String toIndentedString(Object o) {
+    if (o == null) {
+      return "null";
     }
+    return o.toString().replace("\n", "\n    ");
+  }
 
+
+  public static HashSet<String> openapiFields;
+  public static HashSet<String> openapiRequiredFields;
+
+  static {
+    // a set of all properties/fields (JSON key names)
+    openapiFields = new HashSet<String>();
+    openapiFields.add("date");
+    openapiFields.add("amount");
+    openapiFields.add("services");
+    openapiFields.add("top_ups");
+
+    // a set of required properties/fields (JSON key names)
+    openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("date");
+    openapiRequiredFields.add("amount");
+    openapiRequiredFields.add("services");
+    openapiRequiredFields.add("top_ups");
+  }
+
+ /**
+  * Validates the JSON Element and throws an exception if issues found
+  *
+  * @param jsonElement JSON Element
+  * @throws IOException if the JSON Element is invalid with respect to DailyDeduction
+  */
+  public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+      if (jsonElement == null) {
+        if (!DailyDeduction.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format("The required field(s) %s in DailyDeduction is not found in the empty JSON string", DailyDeduction.openapiRequiredFields.toString()));
+        }
+      }
+
+      Set<Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
+      // check to see if the JSON string contains additional fields
+      for (Entry<String, JsonElement> entry : entries) {
+        if (!DailyDeduction.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DailyDeduction` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : DailyDeduction.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        }
+      }
+        JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (!jsonObj.get("amount").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `amount` to be a primitive type in the JSON string but got `%s`", jsonObj.get("amount").toString()));
+      }
+      // ensure the json data is an array
+      if (!jsonObj.get("services").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `services` to be an array in the JSON string but got `%s`", jsonObj.get("services").toString()));
+      }
+
+      JsonArray jsonArrayservices = jsonObj.getAsJsonArray("services");
+      // validate the required field `services` (array)
+      for (int i = 0; i < jsonArrayservices.size(); i++) {
+        DeductionService.validateJsonElement(jsonArrayservices.get(i));
+      };
+      // ensure the json data is an array
+      if (!jsonObj.get("top_ups").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `top_ups` to be an array in the JSON string but got `%s`", jsonObj.get("top_ups").toString()));
+      }
+
+      JsonArray jsonArraytopUps = jsonObj.getAsJsonArray("top_ups");
+      // validate the required field `top_ups` (array)
+      for (int i = 0; i < jsonArraytopUps.size(); i++) {
+        DeductionTopUp.validateJsonElement(jsonArraytopUps.get(i));
+      };
+  }
+
+  public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
+    @SuppressWarnings("unchecked")
+    @Override
+    public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
+       if (!DailyDeduction.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'DailyDeduction' and its subtypes
+       }
+       final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
+       final TypeAdapter<DailyDeduction> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(DailyDeduction.class));
+
+       return (TypeAdapter<T>) new TypeAdapter<DailyDeduction>() {
+           @Override
+           public void write(JsonWriter out, DailyDeduction value) throws IOException {
+             JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+             elementAdapter.write(out, obj);
+           }
+
+           @Override
+           public DailyDeduction read(JsonReader in) throws IOException {
+             JsonElement jsonElement = elementAdapter.read(in);
+             validateJsonElement(jsonElement);
+             return thisAdapter.fromJsonTree(jsonElement);
+           }
+
+       }.nullSafe();
+    }
+  }
+
+ /**
+  * Create an instance of DailyDeduction given an JSON string
+  *
+  * @param jsonString JSON string
+  * @return An instance of DailyDeduction
+  * @throws IOException if the JSON string is invalid with respect to DailyDeduction
+  */
+  public static DailyDeduction fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, DailyDeduction.class);
+  }
+
+ /**
+  * Convert an instance of DailyDeduction to an JSON string
+  *
+  * @return JSON string
+  */
+  public String toJson() {
+    return JSON.getGson().toJson(this);
+  }
 }
+

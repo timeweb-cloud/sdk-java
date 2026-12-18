@@ -50,7 +50,7 @@ import org.openapitools.client.JSON;
 /**
  * Период технического обслуживания кластера базы данных. Если период не задан, возвращается &#x60;any_time&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class DatabaseClusterMaintenanceSlot {
   /**
    * Gets or Sets type

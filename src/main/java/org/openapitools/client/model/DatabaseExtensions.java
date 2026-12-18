@@ -53,7 +53,7 @@ import org.openapitools.client.JSON;
 /**
  * Расширения (плагины) базы данных. Поддерживаются только кластерами PostgreSQL и RabbitMQ.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class DatabaseExtensions {
   public static final String SERIALIZED_NAME_EXTENSION_LIST = "extension_list";
   @SerializedName(SERIALIZED_NAME_EXTENSION_LIST)

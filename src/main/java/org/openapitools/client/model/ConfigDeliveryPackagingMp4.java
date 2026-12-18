@@ -52,7 +52,7 @@ import org.openapitools.client.JSON;
 /**
  * Упаковка MP4-файлов. &#x60;null&#x60; — отключить упаковку MP4.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class ConfigDeliveryPackagingMp4 {
   /**
    * Gets or Sets outputProtocols

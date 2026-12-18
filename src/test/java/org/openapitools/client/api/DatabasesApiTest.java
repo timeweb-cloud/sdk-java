@@ -30,7 +30,7 @@ import org.openapitools.client.model.DbParametersByType;
 import org.openapitools.client.model.DbsCreateBackup;
 import org.openapitools.client.model.DbsUpdateBackup;
 import org.openapitools.client.model.DeleteDatabaseCluster200Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetDatabaseAutoBackupsSettings200Response;
 import org.openapitools.client.model.GetDatabaseBackup200Response;
 import org.openapitools.client.model.GetDatabaseBackups200Response;

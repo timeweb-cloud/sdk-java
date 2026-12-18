@@ -31,7 +31,7 @@ import org.openapitools.client.model.AuthorizeUrl;
 import org.openapitools.client.model.ConnectAgentTool;
 import org.openapitools.client.model.CreateAgentTool201Response;
 import org.openapitools.client.model.CreateTool;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentToolTemplatePrices200Response;
 import org.openapitools.client.model.GetAgentToolTemplates200Response;
 import org.openapitools.client.model.GetAgentTools200Response;

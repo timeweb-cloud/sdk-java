@@ -21,8 +21,6 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.math.BigDecimal;
-import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,110 +48,85 @@ import java.util.Set;
 import org.openapitools.client.JSON;
 
 /**
- * GetAccountStatus403Response
+ * Родительский ресурс зависимой услуги. Возвращается только при &#x60;grouping&#x3D;resource&#x60;, если связь удалось определить.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
-public class GetAccountStatus403Response {
-  public static final String SERIALIZED_NAME_STATUS_CODE = "status_code";
-  @SerializedName(SERIALIZED_NAME_STATUS_CODE)
-  private BigDecimal statusCode;
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
+public class DeductionServiceParentResource {
+  public static final String SERIALIZED_NAME_TYPE = "type";
+  @SerializedName(SERIALIZED_NAME_TYPE)
+  private String type;
 
-  public static final String SERIALIZED_NAME_MESSAGE = "message";
-  @SerializedName(SERIALIZED_NAME_MESSAGE)
-  private String message;
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  private String id;
 
-  public static final String SERIALIZED_NAME_ERROR_CODE = "error_code";
-  @SerializedName(SERIALIZED_NAME_ERROR_CODE)
-  private String errorCode;
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
 
-  public static final String SERIALIZED_NAME_RESPONSE_ID = "response_id";
-  @SerializedName(SERIALIZED_NAME_RESPONSE_ID)
-  private UUID responseId;
-
-  public GetAccountStatus403Response() {
+  public DeductionServiceParentResource() {
   }
 
-  public GetAccountStatus403Response statusCode(BigDecimal statusCode) {
+  public DeductionServiceParentResource type(String type) {
     
-    this.statusCode = statusCode;
+    this.type = type;
     return this;
   }
 
    /**
-   * Короткий идентификатор, соответствующий возвращаемому коду состояния HTTP.
-   * @return statusCode
+   * Тип родительского ресурса.
+   * @return type
   **/
   @javax.annotation.Nonnull
-  public BigDecimal getStatusCode() {
-    return statusCode;
+  public String getType() {
+    return type;
   }
 
 
-  public void setStatusCode(BigDecimal statusCode) {
-    this.statusCode = statusCode;
+  public void setType(String type) {
+    this.type = type;
   }
 
 
-  public GetAccountStatus403Response message(String message) {
+  public DeductionServiceParentResource id(String id) {
     
-    this.message = message;
+    this.id = id;
     return this;
   }
 
    /**
-   * Сообщение, предоставляющее дополнительную информацию об ошибке, в том числе сведения, помогающие устранить ее, когда это возможно.
-   * @return message
+   * Идентификатор родительского ресурса.
+   * @return id
+  **/
+  @javax.annotation.Nonnull
+  public String getId() {
+    return id;
+  }
+
+
+  public void setId(String id) {
+    this.id = id;
+  }
+
+
+  public DeductionServiceParentResource name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * Название родительского ресурса, если оно известно.
+   * @return name
   **/
   @javax.annotation.Nullable
-  public String getMessage() {
-    return message;
+  public String getName() {
+    return name;
   }
 
 
-  public void setMessage(String message) {
-    this.message = message;
-  }
-
-
-  public GetAccountStatus403Response errorCode(String errorCode) {
-    
-    this.errorCode = errorCode;
-    return this;
-  }
-
-   /**
-   * Краткое описание ошибки HTTP на основе статуса.
-   * @return errorCode
-  **/
-  @javax.annotation.Nonnull
-  public String getErrorCode() {
-    return errorCode;
-  }
-
-
-  public void setErrorCode(String errorCode) {
-    this.errorCode = errorCode;
-  }
-
-
-  public GetAccountStatus403Response responseId(UUID responseId) {
-    
-    this.responseId = responseId;
-    return this;
-  }
-
-   /**
-   * ID запроса, который можно указывать при обращении в службу технической поддержки, чтобы помочь определить проблему.
-   * @return responseId
-  **/
-  @javax.annotation.Nonnull
-  public UUID getResponseId() {
-    return responseId;
-  }
-
-
-  public void setResponseId(UUID responseId) {
-    this.responseId = responseId;
+  public void setName(String name) {
+    this.name = name;
   }
 
 
@@ -166,26 +139,24 @@ public class GetAccountStatus403Response {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    GetAccountStatus403Response getAccountStatus403Response = (GetAccountStatus403Response) o;
-    return Objects.equals(this.statusCode, getAccountStatus403Response.statusCode) &&
-        Objects.equals(this.message, getAccountStatus403Response.message) &&
-        Objects.equals(this.errorCode, getAccountStatus403Response.errorCode) &&
-        Objects.equals(this.responseId, getAccountStatus403Response.responseId);
+    DeductionServiceParentResource deductionServiceParentResource = (DeductionServiceParentResource) o;
+    return Objects.equals(this.type, deductionServiceParentResource.type) &&
+        Objects.equals(this.id, deductionServiceParentResource.id) &&
+        Objects.equals(this.name, deductionServiceParentResource.name);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(statusCode, message, errorCode, responseId);
+    return Objects.hash(type, id, name);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class GetAccountStatus403Response {\n");
-    sb.append("    statusCode: ").append(toIndentedString(statusCode)).append("\n");
-    sb.append("    message: ").append(toIndentedString(message)).append("\n");
-    sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");
-    sb.append("    responseId: ").append(toIndentedString(responseId)).append("\n");
+    sb.append("class DeductionServiceParentResource {\n");
+    sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -208,54 +179,52 @@ public class GetAccountStatus403Response {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("status_code");
-    openapiFields.add("message");
-    openapiFields.add("error_code");
-    openapiFields.add("response_id");
+    openapiFields.add("type");
+    openapiFields.add("id");
+    openapiFields.add("name");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("status_code");
-    openapiRequiredFields.add("error_code");
-    openapiRequiredFields.add("response_id");
+    openapiRequiredFields.add("type");
+    openapiRequiredFields.add("id");
   }
 
  /**
   * Validates the JSON Element and throws an exception if issues found
   *
   * @param jsonElement JSON Element
-  * @throws IOException if the JSON Element is invalid with respect to GetAccountStatus403Response
+  * @throws IOException if the JSON Element is invalid with respect to DeductionServiceParentResource
   */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!GetAccountStatus403Response.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in GetAccountStatus403Response is not found in the empty JSON string", GetAccountStatus403Response.openapiRequiredFields.toString()));
+        if (!DeductionServiceParentResource.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format("The required field(s) %s in DeductionServiceParentResource is not found in the empty JSON string", DeductionServiceParentResource.openapiRequiredFields.toString()));
         }
       }
 
       Set<Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Entry<String, JsonElement> entry : entries) {
-        if (!GetAccountStatus403Response.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `GetAccountStatus403Response` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!DeductionServiceParentResource.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format("The field `%s` in the JSON string is not defined in the `DeductionServiceParentResource` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : GetAccountStatus403Response.openapiRequiredFields) {
+      for (String requiredField : DeductionServiceParentResource.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("message") != null && !jsonObj.get("message").isJsonNull()) && !jsonObj.get("message").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      if (!jsonObj.get("type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
       }
-      if (!jsonObj.get("error_code").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `error_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("error_code").toString()));
+      if (!jsonObj.get("id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
       }
-      if (!jsonObj.get("response_id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `response_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("response_id").toString()));
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 
@@ -263,22 +232,22 @@ public class GetAccountStatus403Response {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GetAccountStatus403Response.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'GetAccountStatus403Response' and its subtypes
+       if (!DeductionServiceParentResource.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'DeductionServiceParentResource' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<GetAccountStatus403Response> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(GetAccountStatus403Response.class));
+       final TypeAdapter<DeductionServiceParentResource> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(DeductionServiceParentResource.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<GetAccountStatus403Response>() {
+       return (TypeAdapter<T>) new TypeAdapter<DeductionServiceParentResource>() {
            @Override
-           public void write(JsonWriter out, GetAccountStatus403Response value) throws IOException {
+           public void write(JsonWriter out, DeductionServiceParentResource value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public GetAccountStatus403Response read(JsonReader in) throws IOException {
+           public DeductionServiceParentResource read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -289,18 +258,18 @@ public class GetAccountStatus403Response {
   }
 
  /**
-  * Create an instance of GetAccountStatus403Response given an JSON string
+  * Create an instance of DeductionServiceParentResource given an JSON string
   *
   * @param jsonString JSON string
-  * @return An instance of GetAccountStatus403Response
-  * @throws IOException if the JSON string is invalid with respect to GetAccountStatus403Response
+  * @return An instance of DeductionServiceParentResource
+  * @throws IOException if the JSON string is invalid with respect to DeductionServiceParentResource
   */
-  public static GetAccountStatus403Response fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, GetAccountStatus403Response.class);
+  public static DeductionServiceParentResource fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, DeductionServiceParentResource.class);
   }
 
  /**
-  * Convert an instance of GetAccountStatus403Response to an JSON string
+  * Convert an instance of DeductionServiceParentResource to an JSON string
   *
   * @return JSON string
   */

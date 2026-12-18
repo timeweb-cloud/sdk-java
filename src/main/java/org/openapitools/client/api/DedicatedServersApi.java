@@ -29,7 +29,7 @@ import java.io.IOException;
 
 import org.openapitools.client.model.CreateDedicatedServer;
 import org.openapitools.client.model.CreateDedicatedServer201Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetDedicatedServerPresetAdditionalServices200Response;
 import org.openapitools.client.model.GetDedicatedServers200Response;
 import org.openapitools.client.model.GetDedicatedServersPresets200Response;

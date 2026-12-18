@@ -14,7 +14,7 @@
 package org.openapitools.client.api;
 
 import org.openapitools.client.ApiException;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentsTokenPackages200Response;
 import org.openapitools.client.model.GetAiModelParameters200Response;
 import org.openapitools.client.model.GetAiModelTokenPackages200Response;

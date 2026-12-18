@@ -19,7 +19,7 @@ import org.openapitools.client.model.AddCertificate;
 import org.openapitools.client.model.ClearCache;
 import org.openapitools.client.model.CreateCdnResource201Response;
 import org.openapitools.client.model.CreateHttpResource;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetCdnCertificateTasks200Response;
 import org.openapitools.client.model.GetCdnCertificates200Response;
 import org.openapitools.client.model.GetCdnOriginNodes200Response;

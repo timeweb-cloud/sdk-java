@@ -53,7 +53,7 @@ import org.openapitools.client.JSON;
 /**
  * Результат загрузки файлов
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class UploadResult {
   public static final String SERIALIZED_NAME_UPLOADED_FILES = "uploadedFiles";
   @SerializedName(SERIALIZED_NAME_UPLOADED_FILES)

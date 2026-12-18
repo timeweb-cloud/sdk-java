@@ -20,7 +20,7 @@ import org.openapitools.client.model.ConnectTelegram;
 import org.openapitools.client.model.CreateAiSolution;
 import org.openapitools.client.model.CreateAiSolution201Response;
 import org.openapitools.client.model.ErrorResponse;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAiSolutionChatStatus200Response;
 import org.openapitools.client.model.GetAiSolutionMainChatHistory200Response;
 import org.openapitools.client.model.GetFinances400Response;

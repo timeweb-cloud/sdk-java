@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * Ответ JSON-RPC 2.0 с ошибкой
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class JsonRpcErrorResponse {
   /**
    * Версия протокола JSON-RPC, всегда &#x60;2.0&#x60;

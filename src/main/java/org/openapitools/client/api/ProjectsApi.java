@@ -36,7 +36,7 @@ import org.openapitools.client.model.AddServerToProjectRequest;
 import org.openapitools.client.model.AddStorageToProjectRequest;
 import org.openapitools.client.model.CreateProject;
 import org.openapitools.client.model.CreateProject201Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAllProjectResources200Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;

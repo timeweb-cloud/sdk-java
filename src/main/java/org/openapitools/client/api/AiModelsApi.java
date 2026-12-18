@@ -27,7 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentsTokenPackages200Response;
 import org.openapitools.client.model.GetAiModelParameters200Response;
 import org.openapitools.client.model.GetAiModelTokenPackages200Response;

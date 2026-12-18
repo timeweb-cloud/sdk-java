@@ -51,7 +51,7 @@ import org.openapitools.client.JSON;
 /**
  * CreateAgentEntityLimit201Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-14T14:37:55.396403Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-18T10:09:49.812216Z[Etc/UTC]")
 public class CreateAgentEntityLimit201Response {
   public static final String SERIALIZED_NAME_AGENT_ENTITY_LIMIT = "agent_entity_limit";
   @SerializedName(SERIALIZED_NAME_AGENT_ENTITY_LIMIT)

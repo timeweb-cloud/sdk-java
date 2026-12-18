@@ -22,7 +22,7 @@ import org.openapitools.client.model.CreateMultipleDomainMailboxes201Response;
 import org.openapitools.client.model.CreateMultipleDomainMailboxesRequest;
 import org.openapitools.client.model.CreateMultipleDomainMailboxesV2201Response;
 import org.openapitools.client.model.CreateMultipleDomainMailboxesV2RequestInner;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAllMailboxesV2200Response;
 import org.openapitools.client.model.GetDomainMailInfo200Response;
 import org.openapitools.client.model.GetFinances400Response;

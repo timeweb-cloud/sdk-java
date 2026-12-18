@@ -20,7 +20,7 @@ import org.openapitools.client.model.CreateBalancer200Response;
 import org.openapitools.client.model.CreateBalancerRule200Response;
 import org.openapitools.client.model.CreateRule;
 import org.openapitools.client.model.DeleteBalancer200Response;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetBalancerIPs200Response;
 import org.openapitools.client.model.GetBalancerRules200Response;
 import org.openapitools.client.model.GetBalancers200Response;

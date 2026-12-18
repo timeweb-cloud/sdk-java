@@ -30,7 +30,7 @@ import java.io.IOException;
 import org.openapitools.client.model.ConnectSkills;
 import org.openapitools.client.model.CreateAgentSkill201Response;
 import org.openapitools.client.model.CreateSkill;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentSkill200Response;
 import org.openapitools.client.model.GetAgentSkillCatalog200Response;
 import org.openapitools.client.model.GetAgentSkillLibrary200Response;

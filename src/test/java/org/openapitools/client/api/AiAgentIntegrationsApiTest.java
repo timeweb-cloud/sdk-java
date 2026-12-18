@@ -19,7 +19,7 @@ import org.openapitools.client.model.CreateBot;
 import org.openapitools.client.model.CreateCrispIntegration;
 import org.openapitools.client.model.CreateJivoIntegration;
 import org.openapitools.client.model.CreateMaxBot;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAgentBotMaxBots200Response;
 import org.openapitools.client.model.GetAgentBotMaxBotsByAgent200Response;
 import org.openapitools.client.model.GetAgentBotTelegramBots200Response;

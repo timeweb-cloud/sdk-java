@@ -2,7 +2,7 @@
 
 Timeweb Cloud API
 - API version: 1.0.0
-  - Build date: 2026-12-14T14:37:55.396403Z[Etc/UTC]
+  - Build date: 2026-12-18T10:09:49.812216Z[Etc/UTC]
 
 # Введение
 API Timeweb Cloud позволяет вам управлять ресурсами в облаке программным способом с использованием обычных HTTP-запросов.
@@ -660,6 +660,7 @@ Class | Method | HTTP request | Description
 *NetworkDrivesApi* | [**mountNetworkDrive**](docs/NetworkDrivesApi.md#mountNetworkDrive) | **POST** /api/v1/network-drives/{network_drive_id}/mount | Подключить сетевой диск к сервису
 *NetworkDrivesApi* | [**unmountNetworkDrive**](docs/NetworkDrivesApi.md#unmountNetworkDrive) | **POST** /api/v1/network-drives/{network_drive_id}/unmount | Отключить сетевой диск от сервиса
 *NetworkDrivesApi* | [**updateNetworkDrive**](docs/NetworkDrivesApi.md#updateNetworkDrive) | **PATCH** /api/v1/network-drives/{network_drive_id} | Изменение сетевого диска по ID
+*PaymentsApi* | [**getAccountDeductions**](docs/PaymentsApi.md#getAccountDeductions) | **GET** /api/v1/account/charges | Получение истории списаний
 *PaymentsApi* | [**getFinances**](docs/PaymentsApi.md#getFinances) | **GET** /api/v1/account/finances | Получение платежной информации
 *PaymentsApi* | [**getServicePrices**](docs/PaymentsApi.md#getServicePrices) | **GET** /api/v1/account/services/cost | Получение стоимости сервисов
 *ProjectsApi* | [**addBalancerToProject**](docs/ProjectsApi.md#addBalancerToProject) | **POST** /api/v1/projects/{project_id}/resources/balancers | Добавление балансировщика в проект
@@ -1084,6 +1085,7 @@ Class | Method | HTTP request | Description
  - [CreateVPC201Response](docs/CreateVPC201Response.md)
  - [CreateVpc](docs/CreateVpc.md)
  - [CrispIntegration](docs/CrispIntegration.md)
+ - [DailyDeduction](docs/DailyDeduction.md)
  - [DatabaseAdmin](docs/DatabaseAdmin.md)
  - [DatabaseAdminInstancesInner](docs/DatabaseAdminInstancesInner.md)
  - [DatabaseCluster](docs/DatabaseCluster.md)
@@ -1119,6 +1121,10 @@ Class | Method | HTTP request | Description
  - [DedicatedServerPresetCpu](docs/DedicatedServerPresetCpu.md)
  - [DedicatedServerPresetDisk](docs/DedicatedServerPresetDisk.md)
  - [DedicatedServerPresetMemory](docs/DedicatedServerPresetMemory.md)
+ - [DeductionService](docs/DeductionService.md)
+ - [DeductionServiceParentResource](docs/DeductionServiceParentResource.md)
+ - [DeductionServiceProject](docs/DeductionServiceProject.md)
+ - [DeductionTopUp](docs/DeductionTopUp.md)
  - [DeleteAgent](docs/DeleteAgent.md)
  - [DeleteBalancer200Response](docs/DeleteBalancer200Response.md)
  - [DeleteCluster200Response](docs/DeleteCluster200Response.md)
@@ -1186,8 +1192,10 @@ Class | Method | HTTP request | Description
  - [Free](docs/Free.md)
  - [GcScanOut](docs/GcScanOut.md)
  - [GcScansListResponse](docs/GcScansListResponse.md)
+ - [GetAccountDeductions200Response](docs/GetAccountDeductions200Response.md)
+ - [GetAccountDeductions200ResponseMeta](docs/GetAccountDeductions200ResponseMeta.md)
+ - [GetAccountDeductions403Response](docs/GetAccountDeductions403Response.md)
  - [GetAccountStatus200Response](docs/GetAccountStatus200Response.md)
- - [GetAccountStatus403Response](docs/GetAccountStatus403Response.md)
  - [GetAgentBotMaxBots200Response](docs/GetAgentBotMaxBots200Response.md)
  - [GetAgentBotMaxBots200ResponseMeta](docs/GetAgentBotMaxBots200ResponseMeta.md)
  - [GetAgentBotMaxBotsByAgent200Response](docs/GetAgentBotMaxBotsByAgent200Response.md)

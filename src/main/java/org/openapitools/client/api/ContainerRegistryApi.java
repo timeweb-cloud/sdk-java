@@ -30,7 +30,7 @@ import java.io.IOException;
 import org.openapitools.client.model.ComponentsSchemasBaseError;
 import java.io.File;
 import org.openapitools.client.model.GcScansListResponse;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;

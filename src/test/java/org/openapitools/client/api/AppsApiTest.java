@@ -24,7 +24,7 @@ import org.openapitools.client.model.CreateAppV2;
 import org.openapitools.client.model.CreateAppV2201Response;
 import org.openapitools.client.model.CreateDeploy201Response;
 import org.openapitools.client.model.CreateDeployRequest;
-import org.openapitools.client.model.GetAccountStatus403Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetAppDeploys200Response;
 import org.openapitools.client.model.GetAppLogs200Response;
 import org.openapitools.client.model.GetApps200Response;

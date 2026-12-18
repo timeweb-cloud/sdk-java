@@ -14,12 +14,15 @@
 package org.openapitools.client.api;
 
 import org.openapitools.client.ApiException;
+import org.openapitools.client.model.GetAccountDeductions200Response;
+import org.openapitools.client.model.GetAccountDeductions403Response;
 import org.openapitools.client.model.GetFinances200Response;
 import org.openapitools.client.model.GetFinances400Response;
 import org.openapitools.client.model.GetFinances401Response;
 import org.openapitools.client.model.GetFinances429Response;
 import org.openapitools.client.model.GetFinances500Response;
 import org.openapitools.client.model.GetServicePrices200Response;
+import java.time.LocalDate;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +38,22 @@ import java.util.Map;
 public class PaymentsApiTest {
 
     private final PaymentsApi api = new PaymentsApi();
+
+    /**
+     * Получение истории списаний
+     *
+     * Возвращает списания и пополнения баланса аккаунта по дням. Для запроса нужен доступ к разделу «Финансы».  **История доступна с 1 мая 2026 года.** Если &#x60;date_from&#x60; раньше этой даты, API вернёт данные с 1 мая. Если &#x60;date_to&#x60; тоже раньше этой даты, массив &#x60;deductions&#x60; будет пустым.  Обе даты входят в период. Границы дня определяются по московскому времени (UTC+3). Чтобы получить данные за один день, укажите одинаковые даты. Если &#x60;date_to&#x60; в будущем, период заканчивается текущим днём.  API возвращает только дни со списаниями или пополнениями. Пагинации нет. При ошибке &#x60;too_many_charges&#x60; сократите период запроса.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getAccountDeductionsTest() throws ApiException {
+        LocalDate dateFrom = null;
+        LocalDate dateTo = null;
+        String grouping = null;
+        GetAccountDeductions200Response response = api.getAccountDeductions(dateFrom, dateTo, grouping);
+        // TODO: test validations
+    }
 
     /**
      * Получение платежной информации
